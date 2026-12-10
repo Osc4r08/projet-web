@@ -39,47 +39,143 @@
     <section aria-labelledby="products-title">
       <h2 id="products-title">Nos offres incroyables</h2>
       <div id="product-list">
-        <article class="product-card" data-category="subscriptions">
+        <article
+          class="product-card"
+          data-category="subscriptions"
+          data-price-cents="999"
+          data-period="par mois"
+          data-surprise-fee-cents="199"
+          data-surprise-fee-name="Taxe sur le bonheur"
+        >
           <h3>Abonnement au bonheur</h3>
           <p>Du bonheur renouvelé automatiquement. Quelle chance !</p>
-          <p>9,99 CHF par mois</p>
+          <p class="product-price">9,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="accessories">
+        <article
+          class="product-card"
+          data-category="accessories"
+          data-price-cents="1490"
+          data-surprise-fee-cents="490"
+          data-surprise-fee-name="Taxe CO₂ du bocal"
+        >
           <h3>Air premium en bocal</h3>
           <p>Respire comme jamais, ou presque.</p>
-          <p>14,90 CHF</p>
+          <p class="product-price">14,90 CHF</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="accessories">
+        <article
+          class="product-card"
+          data-category="accessories"
+          data-price-cents="350"
+          data-surprise-fee-cents="80"
+          data-surprise-fee-name="Licence de caféine"
+        >
           <h3>DLC pour ton café</h3>
           <p>Débloque le niveau « encore un café ».</p>
-          <p>3,50 CHF</p>
+          <p class="product-price">3,50 CHF</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="services">
+        <article
+          class="product-card"
+          data-category="services"
+          data-price-cents="1990"
+          data-surprise-fee-cents="599"
+          data-surprise-fee-name="Prime d'urgence (même si rien ne presse)"
+        >
           <h3>Pack « Urgence »</h3>
           <p>Une solution urgente à un problème pas si urgent.</p>
-          <p>19,90 CHF</p>
+          <p class="product-price">19,90 CHF</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="subscriptions">
+        <article
+          class="product-card"
+          data-category="subscriptions"
+          data-price-cents="499"
+          data-period="par mois"
+          data-surprise-fee-cents="99"
+          data-surprise-fee-name="Taxe de vibration"
+        >
           <h3>Notifications sans fin</h3>
           <p>Ne rate surtout rien. Même rien du tout.</p>
-          <p>4,99 CHF par mois</p>
+          <p class="product-price">4,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="services">
+        <article
+          class="product-card"
+          data-category="services"
+          data-price-cents="750"
+          data-surprise-fee-cents="250"
+          data-surprise-fee-name="Frais de sérénité (en supplément)"
+        >
           <h3>Garantie de sérénité</h3>
           <p>La sérénité n'est pas garantie, mais le paiement, si.</p>
-          <p>7,50 CHF</p>
+          <p class="product-price">7,50 CHF</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="accessories">
+        <article
+          class="product-card"
+          data-category="accessories"
+          data-price-cents="1200"
+          data-surprise-fee-cents="120"
+          data-surprise-fee-name="Éco-contribution au vide"
+        >
           <h3>Sac surprise vide</h3>
           <p>Le suspense est inclus. Le contenu, moins.</p>
-          <p>12,00 CHF</p>
+          <p class="product-price">12,00 CHF</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
-        <article class="product-card" data-category="subscriptions">
+        <article
+          class="product-card"
+          data-category="subscriptions"
+          data-price-cents="299"
+          data-period="par mois"
+          data-surprise-fee-cents="30"
+          data-surprise-fee-name="Taxe sur les bonnes nouvelles"
+        >
           <h3>Bonnes nouvelles mensuelles</h3>
           <p>Une bonne nouvelle par mois, sous réserve de disponibilité.</p>
-          <p>2,99 CHF par mois</p>
+          <p class="product-price">2,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
         </article>
       </div>
+    </section>
+
+    <section class="cart-section" aria-labelledby="cart-title">
+      <h2 id="cart-title">Ton panier (<output id="cart-count">0</output>)</h2>
+      <p id="cart-empty">Il est vide. Pour l'instant, tu ne dois rien à personne.</p>
+      <ul id="cart-items" aria-live="polite"></ul>
+      <p>Sous-total : <output id="cart-subtotal">0,00 CHF</output></p>
+      <div class="cart-actions">
+        <button class="action-button secondary-button" id="clear-cart" type="button" disabled>
+          Vider le panier
+        </button>
+        <button class="action-button" id="checkout-button" type="button" disabled>
+          Passer à la caisse
+        </button>
+      </div>
+    </section>
+
+    <section
+      class="checkout-summary"
+      id="checkout-summary"
+      aria-labelledby="checkout-title"
+      aria-live="polite"
+      hidden
+    >
+      <h2 id="checkout-title">Le ticket qui arrive un peu tard</h2>
+      <ul id="receipt-items"></ul>
+      <p>Sous-total : <output id="receipt-subtotal">0,00 CHF</output></p>
+      <p class="surprise-fee">Surprise ! Des frais liés à tes produits :</p>
+      <ul class="surprise-fees" id="surprise-fees"></ul>
+      <p class="surprise-fee-total">
+        Total des frais : <output id="surprise-fee-total">0,00 CHF</output>
+      </p>
+      <p>Total : <output id="receipt-total">0,00 CHF</output></p>
+      <p>Démo : aucun paiement réel ne sera effectué.</p>
+      <button class="action-button secondary-button" id="return-to-shop" type="button">
+        Retourner à la boutique
+      </button>
     </section>
   </main>
 

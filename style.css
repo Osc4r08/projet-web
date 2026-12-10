@@ -123,6 +123,8 @@ select {
 }
 
 .product-card {
+  display: flex;
+  flex-direction: column;
   padding: 1.25rem;
   background: #fff;
   border: 2px solid #43206b;
@@ -135,14 +137,106 @@ select {
   line-height: 1.25;
 }
 
-.product-card p:last-child {
+.product-card .product-price {
   display: inline-block;
-  margin-bottom: 0;
+  margin: auto 0 0;
   padding: 0.35rem 0.65rem;
   color: #28163f;
   background: #f5bc35;
   border-radius: 999px;
   font-weight: 700;
+}
+
+.product-card .add-to-cart {
+  margin-top: 0.75rem;
+}
+
+.action-button {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  color: #fff;
+  background: #43206b;
+  border: 2px solid #43206b;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-button:hover:not(:disabled) {
+  background: #28163f;
+}
+
+.action-button:focus-visible {
+  outline: 3px solid #e85d75;
+  outline-offset: 3px;
+}
+
+.action-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  color: #28163f;
+  background: #fff;
+}
+
+.cart-section,
+.checkout-summary {
+  padding: 1.5rem;
+  background: #eee3fa;
+  border: 2px solid #43206b;
+  border-radius: 1rem;
+}
+
+.cart-section ul,
+.checkout-summary ul {
+  padding-left: 1.5rem;
+}
+
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.surprise-fee {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #65142e;
+  background: #ffe4e9;
+  border: 3px solid #c23a55;
+  border-radius: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.surprise-fees {
+  margin-top: 0;
+  padding: 1rem 1rem 1rem 2.5rem;
+  background: #fff0f3;
+  border: 2px solid #e85d75;
+  border-radius: 0.5rem;
+  box-shadow: 4px 4px 0 #f3bcc8;
+}
+
+.surprise-fees li {
+  padding: 0.25rem 0;
+  font-weight: 700;
+}
+
+.surprise-fee-total {
+  padding: 0.75rem 1rem;
+  color: #65142e;
+  background: #ffe4e9;
+  border-left: 5px solid #c23a55;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.checkout-summary[hidden] {
+  display: none;
 }
 
 footer {
