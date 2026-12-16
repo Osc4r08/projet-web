@@ -55,8 +55,6 @@ const checkoutButton = document.querySelector("#checkout-button");
 const checkoutSummary = document.querySelector("#checkout-summary");
 const receiptItemsList = document.querySelector("#receipt-items");
 const receiptSubtotal = document.querySelector("#receipt-subtotal");
-const surpriseFeesList = document.querySelector("#surprise-fees");
-const surpriseFeeTotal = document.querySelector("#surprise-fee-total");
 const receiptTotal = document.querySelector("#receipt-total");
 const returnToShopButton = document.querySelector("#return-to-shop");
 
@@ -71,8 +69,6 @@ if (
   checkoutSummary &&
   receiptItemsList &&
   receiptSubtotal &&
-  surpriseFeesList &&
-  surpriseFeeTotal &&
   receiptTotal &&
   returnToShopButton
 ) {
@@ -94,20 +90,11 @@ if (
     });
   }
 
-  function fillSurpriseFeeList(items) {
-    surpriseFeesList.replaceChildren();
-
-    if (items.length === 0) {
-      const listItem = document.createElement("li");
-      listItem.textContent = "Aucun frais surprise cette fois. Tu as eu chaud !";
-      surpriseFeesList.append(listItem);
-      return;
-    }
-
+  function addSurpriseFeesToReceipt(items) {
     items.forEach((item) => {
       const listItem = document.createElement("li");
       listItem.textContent = `${item.surpriseFeeName} — ${formatPrice(item.surpriseFeeCents)}`;
-      surpriseFeesList.append(listItem);
+      receiptItemsList.append(listItem);
     });
   }
 
@@ -176,9 +163,8 @@ if (
     );
 
     fillItemList(receiptItemsList, cart);
-    fillSurpriseFeeList(surpriseFees);
+    addSurpriseFeesToReceipt(surpriseFees);
     receiptSubtotal.value = formatPrice(subtotalCents);
-    surpriseFeeTotal.value = formatPrice(surpriseFeeTotalCents);
     receiptTotal.value = formatPrice(subtotalCents + surpriseFeeTotalCents);
     checkoutSummary.hidden = false;
     checkoutButton.disabled = true;

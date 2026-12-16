@@ -201,40 +201,6 @@ select {
   gap: 0.75rem;
 }
 
-.surprise-fee {
-  margin-bottom: 0.5rem;
-  padding: 0.75rem 1rem;
-  color: #65142e;
-  background: #ffe4e9;
-  border: 3px solid #c23a55;
-  border-radius: 0.5rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.surprise-fees {
-  margin-top: 0;
-  padding: 1rem 1rem 1rem 2.5rem;
-  background: #fff0f3;
-  border: 2px solid #e85d75;
-  border-radius: 0.5rem;
-  box-shadow: 4px 4px 0 #f3bcc8;
-}
-
-.surprise-fees li {
-  padding: 0.25rem 0;
-  font-weight: 700;
-}
-
-.surprise-fee-total {
-  padding: 0.75rem 1rem;
-  color: #65142e;
-  background: #ffe4e9;
-  border-left: 5px solid #c23a55;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
 .checkout-summary[hidden] {
   display: none;
 }
