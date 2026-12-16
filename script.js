@@ -53,7 +53,7 @@ const translations = {
       cookieDescription: "Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.",
       acceptCookies: "Accepter",
       rejectCookies: "Refuser",
-      footerCredit: "Oscar Maillard · 3MOCINF1 · Gymnase du Bugnon",
+      footerCredit: "Dark patterns",
     },
     messages: {
       selectSubscription: "Sélectionne au moins un abonnement.",
@@ -194,7 +194,7 @@ const translations = {
       cookieDescription: "Demo: no cookies are stored. Choose an option to close this message.",
       acceptCookies: "Accept",
       rejectCookies: "Reject",
-      footerCredit: "Oscar Maillard · 3MOCINF1 · Gymnase du Bugnon",
+      footerCredit: "Educational demo: fictional shop",
     },
     messages: {
       selectSubscription: "Select at least one subscription.",
