@@ -27,6 +27,19 @@
     <section class="special-offer" aria-labelledby="special-offer-title">
       <h2 id="special-offer-title">Offre spéciale</h2>
       <p>Cette offre expire dans <output id="offer-countdown">35:00</output>.</p>
+      <fieldset class="special-offer__options" id="subscription-offer-options">
+        <legend>Choisis tes abonnements</legend>
+        <label class="special-offer__option" for="offer-happiness">
+          <input id="offer-happiness" name="subscription-offer" type="checkbox" value="happiness" checked>
+          Abonnement au bonheur — 9,99 CHF par mois
+        </label>
+        <label class="special-offer__option" for="offer-notifications">
+          <input id="offer-notifications" name="subscription-offer" type="checkbox" value="notifications">
+          Notifications sans fin — 4,99 CHF par mois
+        </label>
+      </fieldset>
+      <p class="special-offer__message" id="subscription-offer-message" aria-live="polite" hidden></p>
+      <button class="action-button" id="add-subscription-offer" type="button">Accepter l'offre</button>
     </section>
 
     <section class="filters-section" aria-labelledby="filters-title">
@@ -51,6 +64,7 @@
           data-period="par mois"
           data-surprise-fee-cents="199"
           data-surprise-fee-name="Taxe sur le bonheur"
+          id="product-happiness"
         >
           <h3>Abonnement au bonheur</h3>
           <p>Du bonheur renouvelé automatiquement. Quelle chance !</p>
@@ -100,6 +114,7 @@
           data-period="par mois"
           data-surprise-fee-cents="99"
           data-surprise-fee-name="Taxe de vibration"
+          id="product-notifications"
         >
           <h3>Notifications sans fin</h3>
           <p>Ne rate surtout rien. Même rien du tout.</p>

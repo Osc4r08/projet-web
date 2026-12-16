@@ -182,6 +182,9 @@ if (
 }
 
 const offerCountdown = document.querySelector("#offer-countdown");
+const subscriptionOfferOptions = document.querySelector("#subscription-offer-options");
+const addSubscriptionOfferButton = document.querySelector("#add-subscription-offer");
+const subscriptionOfferMessage = document.querySelector("#subscription-offer-message");
 
 if (offerCountdown) {
   let secondsRemaining = 2 * 60;
@@ -195,4 +198,37 @@ if (offerCountdown) {
     const seconds = secondsRemaining % 60;
     offerCountdown.value = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
   }, 1000);
+}
+
+if (
+  subscriptionOfferOptions &&
+  addSubscriptionOfferButton &&
+  subscriptionOfferMessage
+) {
+  addSubscriptionOfferButton.addEventListener("click", () => {
+    const selectedSubscriptions = Array.from(
+      subscriptionOfferOptions.querySelectorAll("input:checked")
+    );
+
+    if (selectedSubscriptions.length === 0) {
+      subscriptionOfferMessage.textContent = "Sélectionne au moins un abonnement.";
+      subscriptionOfferMessage.hidden = false;
+      return;
+    }
+
+    const productButtons = selectedSubscriptions.map((subscription) =>
+      document.querySelector(`#product-${subscription.value} .add-to-cart`)
+    );
+
+    if (productButtons.some((button) => !(button instanceof HTMLButtonElement))) {
+      console.error("Impossible d'ajouter un abonnement sélectionné au panier.");
+      return;
+    }
+
+    productButtons.forEach((button) => button.click());
+    subscriptionOfferOptions.hidden = true;
+    addSubscriptionOfferButton.hidden = true;
+    subscriptionOfferMessage.textContent = "Abonnement ajouté au panier.";
+    subscriptionOfferMessage.hidden = false;
+  });
 }

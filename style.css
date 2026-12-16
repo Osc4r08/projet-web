@@ -100,6 +100,34 @@ main section:first-of-type h2 {
   font-weight: 700;
 }
 
+.special-offer__options {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid #d9c8ec;
+  border-radius: 0.75rem;
+}
+
+.special-offer__options[hidden] {
+  display: none;
+}
+
+.special-offer__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.special-offer__option input {
+  margin-top: 0.3rem;
+  accent-color: #43206b;
+}
+
+.special-offer__message {
+  margin: 0 0 0.75rem !important;
+}
+
 main section h2 {
   margin-top: 0;
 }
