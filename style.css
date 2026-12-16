@@ -324,6 +324,21 @@ select {
   gap: 1rem;
 }
 
+.image-source-credit {
+  margin: 0 0 1rem;
+  color: #604d72;
+  font-size: 0.9rem;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
 .product-card {
   display: flex;
   flex-direction: column;

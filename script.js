@@ -17,6 +17,15 @@ const translations = {
       languageToggleLabel: "Passer en anglais",
       welcomeTitle: "Tu as l'argent, nous on s'occupe du reste",
       filtersTitle: "Filtres",
+      imageSourceCredit: "Illustrations originales créées en SVG pour ce projet.",
+      happinessImageAlt: "Illustration jaune d'un soleil souriant, symbole de l'abonnement au bonheur.",
+      airImageAlt: "Illustration d'un bocal transparent rempli d'air, avec une petite étiquette premium.",
+      coffeeImageAlt: "Illustration d'une tasse de café fumante avec un petit symbole de niveau de jeu.",
+      notificationsImageAlt: "Illustration d'une cloche de notification entourée de petits signaux.",
+      emergencyImageAlt: "Illustration d'une trousse de secours rouge avec une croix blanche.",
+      serenityImageAlt: "Illustration d'un nuage calme avec un petit cœur au centre.",
+      emptyBagImageAlt: "Illustration d'un sac cadeau ouvert et vide, avec des confettis autour.",
+      monthlyNewsImageAlt: "Illustration d'une enveloppe contenant une feuille avec un soleil dessiné.",
       categoryLabel: "Catégorie",
       categoryAll: "Tous les produits",
       categoryAccessories: "Accessoires",
@@ -194,6 +203,15 @@ const translations = {
       languageToggleLabel: "Switch to French",
       welcomeTitle: "You've got the money; we'll take it from here",
       filtersTitle: "Filters",
+      imageSourceCredit: "Original SVG illustrations created for this project.",
+      happinessImageAlt: "Yellow illustration of a smiling sun, representing the Happiness Subscription.",
+      airImageAlt: "Illustration of a clear jar filled with air and marked with a small premium label.",
+      coffeeImageAlt: "Illustration of a steaming cup of coffee with a small game-level symbol.",
+      notificationsImageAlt: "Illustration of a notification bell surrounded by small alert marks.",
+      emergencyImageAlt: "Illustration of a red first-aid kit with a white cross.",
+      serenityImageAlt: "Illustration of a calm cloud with a small heart in the center.",
+      emptyBagImageAlt: "Illustration of an open, empty gift bag with confetti around it.",
+      monthlyNewsImageAlt: "Illustration of an envelope holding a note with a sun drawn on it.",
       categoryLabel: "Category",
       categoryAll: "All products",
       categoryAccessories: "Accessories",
@@ -397,6 +415,16 @@ function applyLanguage() {
     }
 
     element.setAttribute("aria-label", label);
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const alt = translation.ui[element.dataset.i18nAlt];
+    if (typeof alt !== "string") {
+      console.error("Missing image alternative text translation.", element.dataset.i18nAlt);
+      return;
+    }
+
+    element.setAttribute("alt", alt);
   });
 
   document.querySelectorAll(".product-card").forEach((product) => {

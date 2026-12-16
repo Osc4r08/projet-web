@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fictional shop demonstrating dark patterns and how they influence online choices.">
+  <title>The Real Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 data-i18n="siteTitle">La véritable boutique</h1>
+    <p>
+      <span data-i18n="manipulationsLabel">Manipulations subies :</span>
+      <output id="manipulation-count" aria-live="polite">0</output>
+    </p>
+    <nav data-i18n-aria-label="navigationLabel" aria-label="Navigation principale">
+      <a
+        href="index-en.html"
+        data-fr-href="index.html"
+        data-en-href="index-en.html"
+        data-i18n="homeLink"
+      >Accueil</a>
+      <a
+        href="mecanismes-en.html"
+        data-fr-href="mecanismes.html"
+        data-en-href="mecanismes-en.html"
+        data-i18n="mechanismsLink"
+      >Les mécanismes</a>
+      <a
+        href="entreprises-en.html"
+        data-fr-href="entreprises.html"
+        data-en-href="entreprises-en.html"
+        data-i18n="companiesLink"
+      >Cas d'entreprises</a>
+    </nav>
+    <button
+      class="language-toggle"
+      id="language-toggle"
+      type="button"
+      aria-label="Switch to English"
+    >EN</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="welcome-title">
+      <h2 id="welcome-title" data-i18n="welcomeTitle">Tu as l'argent, nous on s'occupe du reste</h2>
+    </section>
+
+    <section class="filters-section" aria-labelledby="filters-title">
+      <h2 id="filters-title" data-i18n="filtersTitle">Filtres</h2>
+      <label for="category-filter" data-i18n="categoryLabel">Catégorie</label>
+      <select id="category-filter" name="category">
+        <option value="all" data-i18n="categoryAll">Tous les produits</option>
+        <option value="accessories" data-i18n="categoryAccessories">Accessoires</option>
+        <option value="subscriptions" data-i18n="categorySubscriptions">Abonnements</option>
+        <option value="services" data-i18n="categoryServices">Services</option>
+      </select>
+    </section>
+
+    <section aria-labelledby="products-title">
+      <h2 id="products-title" data-i18n="productsTitle">Nos offres incroyables</h2>
+      <p class="image-source-credit" data-i18n="imageSourceCredit">
+        Illustrations originales créées en SVG pour ce projet.
+      </p>
+      <div id="product-list">
+        <article
+          class="product-card"
+          data-category="subscriptions"
+          data-price-cents="999"
+          data-period="par mois"
+          data-surprise-fee-cents="199"
+          data-surprise-fee-name="Taxe sur le bonheur"
+          id="product-happiness"
+        >
+          <img
+            class="product-image"
+            src="img/happiness.svg"
+            alt="Illustration jaune d'un soleil souriant, symbole de l'abonnement au bonheur."
+            data-i18n-alt="happinessImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Abonnement au bonheur</h3>
+          <p data-product-copy="description">Du bonheur renouvelé automatiquement. Quelle chance !</p>
+          <p class="product-price" data-product-copy="price">9,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="accessories"
+          data-price-cents="1490"
+          data-surprise-fee-cents="490"
+          data-surprise-fee-name="Taxe CO₂ du bocal"
+          id="product-air"
+        >
+          <img
+            class="product-image"
+            src="img/premium-air.svg"
+            alt="Illustration d'un bocal transparent rempli d'air, avec une petite étiquette premium."
+            data-i18n-alt="airImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Air premium en bocal</h3>
+          <p data-product-copy="description">Respire comme jamais, ou presque.</p>
+          <p class="stock-warning" data-product-copy="stockWarning">Plus qu'un exemplaire en stock !</p>
+          <p class="product-price" data-product-copy="price">14,90 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="accessories"
+          data-price-cents="350"
+          data-surprise-fee-cents="80"
+          data-surprise-fee-name="Licence de caféine"
+          id="product-coffee"
+        >
+          <img
+            class="product-image"
+            src="img/coffee-dlc.svg"
+            alt="Illustration d'une tasse de café fumante avec un petit symbole de niveau de jeu."
+            data-i18n-alt="coffeeImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">DLC pour ton café</h3>
+          <p data-product-copy="description">Débloque le niveau « encore un café ».</p>
+          <p class="product-price" data-product-copy="price">3,50 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="services"
+          data-price-cents="1990"
+          data-surprise-fee-cents="599"
+          data-surprise-fee-name="Prime d'urgence (même si rien ne presse)"
+          id="product-emergency"
+        >
+          <img
+            class="product-image"
+            src="img/emergency.svg"
+            alt="Illustration of a red first-aid kit with a white cross."
+            data-i18n-alt="emergencyImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Pack « Urgence »</h3>
+          <p data-product-copy="description">Une solution urgente à un problème pas si urgent.</p>
+          <p class="product-price" data-product-copy="price">19,90 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="subscriptions"
+          data-price-cents="499"
+          data-period="par mois"
+          data-surprise-fee-cents="99"
+          data-surprise-fee-name="Taxe de vibration"
+          id="product-notifications"
+        >
+          <img
+            class="product-image"
+            src="img/notifications.svg"
+            alt="Illustration d'une cloche de notification entourée de petits signaux."
+            data-i18n-alt="notificationsImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Notifications sans fin</h3>
+          <p data-product-copy="description">Ne rate surtout rien. Même rien du tout.</p>
+          <p class="product-price" data-product-copy="price">4,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="services"
+          data-price-cents="750"
+          data-surprise-fee-cents="250"
+          data-surprise-fee-name="Frais de sérénité (en supplément)"
+          id="product-serenity"
+        >
+          <img
+            class="product-image"
+            src="img/peace-of-mind.svg"
+            alt="Illustration of a calm cloud with a small heart in the center."
+            data-i18n-alt="serenityImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Garantie de sérénité</h3>
+          <p data-product-copy="description">La sérénité n'est pas garantie, mais le paiement, si.</p>
+          <p class="product-price" data-product-copy="price">7,50 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="accessories"
+          data-price-cents="1200"
+          data-surprise-fee-cents="120"
+          data-surprise-fee-name="Éco-contribution au vide"
+          id="product-empty-bag"
+        >
+          <img
+            class="product-image"
+            src="img/empty-bag.svg"
+            alt="Illustration of an open, empty gift bag with confetti around it."
+            data-i18n-alt="emptyBagImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Sac surprise vide</h3>
+          <p data-product-copy="description">Le suspense est inclus. Le contenu, moins.</p>
+          <p class="product-price" data-product-copy="price">12,00 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+        <article
+          class="product-card"
+          data-category="subscriptions"
+          data-price-cents="299"
+          data-period="par mois"
+          data-surprise-fee-cents="30"
+          data-surprise-fee-name="Taxe sur les bonnes nouvelles"
+          id="product-monthly-news"
+        >
+          <img
+            class="product-image"
+            src="img/monthly-news.svg"
+            alt="Illustration of an envelope holding a note with a sun drawn on it."
+            data-i18n-alt="monthlyNewsImageAlt"
+            width="240"
+            height="160"
+          >
+          <h3 data-product-copy="name">Bonnes nouvelles mensuelles</h3>
+          <p data-product-copy="description">Une bonne nouvelle par mois, sous réserve de disponibilité.</p>
+          <p class="product-price" data-product-copy="price">2,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="cart-section" aria-labelledby="cart-title">
+      <h2 id="cart-title">
+        <span data-i18n="cartTitleBefore">Ton panier (</span><output id="cart-count">0</output><span data-i18n="cartTitleAfter">)</span>
+      </h2>
+      <p id="cart-empty" data-i18n="cartEmpty">Il est vide. Pour l'instant, tu ne dois rien à personne.</p>
+      <ul id="cart-items" aria-live="polite"></ul>
+      <p><span data-i18n="subtotalLabel">Sous-total :</span> <output id="cart-subtotal">0,00 CHF</output></p>
+      <div class="cart-actions">
+        <button class="action-button secondary-button" id="clear-cart" type="button" disabled data-i18n="clearCart">
+          Vider le panier
+        </button>
+        <button class="action-button" id="checkout-button" type="button" disabled data-i18n="checkout">
+          Passer à la caisse
+        </button>
+      </div>
+    </section>
+
+    <section
+      class="checkout-summary"
+      id="checkout-summary"
+      aria-labelledby="checkout-title"
+      aria-live="polite"
+      hidden
+    >
+      <h2 id="checkout-title" data-i18n="checkoutTitle">Le ticket qui arrive un peu tard</h2>
+      <ul id="receipt-items"></ul>
+      <p><span data-i18n="subtotalLabel">Sous-total :</span> <output id="receipt-subtotal">0,00 CHF</output></p>
+      <p><span data-i18n="totalLabel">Total :</span> <output id="receipt-total">0,00 CHF</output></p>
+      <p data-i18n="demoDisclaimer">Démo : aucun paiement réel ne sera effectué.</p>
+      <button class="action-button secondary-button" id="return-to-shop" type="button" data-i18n="returnToShop">
+        Retourner à la boutique
+      </button>
+    </section>
+
+    <section class="video-section" aria-labelledby="video-title">
+      <h2 id="video-title" data-i18n="videoTitle">Vidéo : How Dark Patterns Trick You Online</h2>
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/kxkrdLI6e6M"
+          title="How Dark Patterns Trick You Online"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="video-source">
+        <span data-i18n="videoSourceLabel">Source vidéo :</span>
+        <a href="https://www.youtube.com/watch?v=kxkrdLI6e6M">
+          How Dark Patterns Trick You Online — Nerdwriter1
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <dialog
+    class="subscription-popup"
+    id="subscription-offer-popup"
+    aria-labelledby="special-offer-title"
+  >
+    <div class="subscription-popup__header">
+      <p class="subscription-popup__eyebrow" data-i18n="specialOffer">Offre spéciale</p>
+      <button
+        class="language-toggle language-toggle--popup"
+        type="button"
+        aria-label="Passer en anglais"
+      >EN</button>
+      <button
+        class="subscription-popup__close"
+        id="close-subscription-offer"
+        type="button"
+        aria-label="Fermer la fenêtre"
+        data-i18n-aria-label="closeOffer"
+      >×</button>
+    </div>
+    <h2 id="special-offer-title" data-i18n="chooseSubscriptions">Choisis tes abonnements</h2>
+    <p class="subscription-popup__countdown">
+      <span data-i18n="offerExpiresBefore">Cette offre expire dans</span>
+      <output id="offer-countdown">02:00</output><span data-i18n="offerExpiresAfter">.</span>
+    </p>
+    <fieldset class="special-offer__options" id="subscription-offer-options">
+      <legend data-i18n="chooseSubscriptions">Choisis tes abonnements</legend>
+      <label class="special-offer__option" for="offer-happiness">
+        <input id="offer-happiness" name="subscription-offer" type="checkbox" value="happiness" checked>
+        <span data-i18n="offerHappiness">Abonnement au bonheur — 9,99 CHF par mois</span>
+      </label>
+      <label class="special-offer__option" for="offer-notifications">
+        <input id="offer-notifications" name="subscription-offer" type="checkbox" value="notifications">
+        <span data-i18n="offerNotifications">Notifications sans fin — 4,99 CHF par mois</span>
+      </label>
+    </fieldset>
+    <div class="renewal-settings" id="renewal-settings">
+      <p><span data-i18n="renewalLabel">Renouvellement automatique :</span> <strong id="renewal-status">activé</strong></p>
+      <button class="renewal-settings__button" id="begin-renewal-cancellation" type="button" data-i18n="disableRenewal">
+        Ne pas renouveler
+      </button>
+    </div>
+    <section
+      class="renewal-cancellation"
+      id="renewal-cancellation"
+      aria-labelledby="renewal-cancellation-title"
+      hidden
+    >
+      <h3 id="renewal-cancellation-title" data-i18n="cancelRenewalTitle">Désactiver le renouvellement</h3>
+      <p id="renewal-cancellation-step" aria-live="polite"></p>
+      <p id="renewal-cancellation-question" aria-live="polite"></p>
+      <div class="renewal-cancellation__actions" id="renewal-cancellation-actions">
+        <button class="action-button" id="continue-renewal-cancellation" type="button" data-i18n="continueWithoutRenewal">
+          Continuer sans renouvellement
+        </button>
+        <button class="action-button secondary-button" id="keep-renewal" type="button" data-i18n="keepRenewal">
+          Garder le renouvellement
+        </button>
+      </div>
+    </section>
+    <p class="special-offer__message" id="subscription-offer-message" aria-live="polite" hidden></p>
+    <div class="special-offer__actions" id="subscription-offer-actions">
+      <button class="action-button" id="add-subscription-offer" type="button" data-i18n="acceptOffer">Accepter l'offre</button>
+      <button class="special-offer__decline" id="decline-subscription-offer" type="button" data-i18n="declineOffer">
+        Non, il me manque des neurones pour comprendre cette offre
+      </button>
+    </div>
+  </dialog>
+
+  <aside class="cookie-popup" id="cookie-popup" aria-labelledby="cookie-title">
+    <h2 id="cookie-title" data-i18n="cookieTitle">Un petit mot sur les cookies</h2>
+    <p data-i18n="cookieDescription">Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.</p>
+    <div class="cookie-popup__actions">
+      <button id="accept-cookies" type="button" data-i18n="acceptCookies">Accepter</button>
+      <button id="reject-cookies" type="button" data-i18n="rejectCookies">Refuser</button>
+    </div>
+  </aside>
+
+  <footer>
+    <p data-i18n="footerCredit">Démo pédagogique : boutique fictive</p>
+  </footer>
+</body>
+</html>
