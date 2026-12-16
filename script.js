@@ -180,3 +180,19 @@ if (
 
   updateCart();
 }
+
+const offerCountdown = document.querySelector("#offer-countdown");
+
+if (offerCountdown) {
+  let secondsRemaining = 2 * 60;
+
+  window.setInterval(() => {
+    if (secondsRemaining > 0) {
+      secondsRemaining -= 1;
+    }
+
+    const minutes = Math.floor(secondsRemaining / 60);
+    const seconds = secondsRemaining % 60;
+    offerCountdown.value = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }, 1000);
+}
