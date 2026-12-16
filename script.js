@@ -184,6 +184,8 @@ if (
 const offerCountdown = document.querySelector("#offer-countdown");
 const subscriptionOfferOptions = document.querySelector("#subscription-offer-options");
 const addSubscriptionOfferButton = document.querySelector("#add-subscription-offer");
+const subscriptionOfferActions = document.querySelector("#subscription-offer-actions");
+const declineSubscriptionOfferButton = document.querySelector("#decline-subscription-offer");
 const subscriptionOfferMessage = document.querySelector("#subscription-offer-message");
 
 if (offerCountdown) {
@@ -203,6 +205,8 @@ if (offerCountdown) {
 if (
   subscriptionOfferOptions &&
   addSubscriptionOfferButton &&
+  subscriptionOfferActions &&
+  declineSubscriptionOfferButton &&
   subscriptionOfferMessage
 ) {
   addSubscriptionOfferButton.addEventListener("click", () => {
@@ -227,8 +231,19 @@ if (
 
     productButtons.forEach((button) => button.click());
     subscriptionOfferOptions.hidden = true;
-    addSubscriptionOfferButton.hidden = true;
+    subscriptionOfferActions.hidden = true;
     subscriptionOfferMessage.textContent = "Abonnement ajouté au panier.";
     subscriptionOfferMessage.hidden = false;
+  });
+
+  declineSubscriptionOfferButton.addEventListener("click", () => {
+    subscriptionOfferOptions.hidden = true;
+    subscriptionOfferActions.hidden = true;
+    subscriptionOfferMessage.textContent = "Offre refusée.";
+    subscriptionOfferMessage.hidden = false;
+
+    if (manipulationCounter) {
+      manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
+    }
   });
 }

@@ -128,6 +128,33 @@ main section:first-of-type h2 {
   margin: 0 0 0.75rem !important;
 }
 
+.special-offer__actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.special-offer__actions[hidden] {
+  display: none;
+}
+
+.special-offer__decline {
+  justify-self: end;
+  padding: 0.25rem 0;
+  color: #604d72;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.special-offer__decline:focus-visible {
+  outline: 3px solid #e85d75;
+  outline-offset: 3px;
+}
+
 main section h2 {
   margin-top: 0;
 }
