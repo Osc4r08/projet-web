@@ -408,6 +408,20 @@ if (
   });
 }
 
+const categoryFilter = document.querySelector("#category-filter");
+const productCards = document.querySelectorAll(".product-card");
+
+if (categoryFilter) {
+  categoryFilter.addEventListener("change", () => {
+    const selectedCategory = categoryFilter.value;
+    productCards.forEach((product) => {
+      product.hidden =
+        selectedCategory !== "all" &&
+        product.dataset.category !== selectedCategory;
+    });
+  });
+}
+
 const addToCartButtons = document.querySelectorAll(".add-to-cart");
 const cartCount = document.querySelector("#cart-count");
 const cartEmptyMessage = document.querySelector("#cart-empty");

@@ -334,6 +334,10 @@ select {
   box-shadow: 4px 4px 0 #d9c8ec;
 }
 
+.product-card[hidden] {
+  display: none;
+}
+
 .product-card h3 {
   margin-top: 0;
   line-height: 1.25;
