@@ -209,6 +209,12 @@ select {
   line-height: 1.25;
 }
 
+.stock-warning {
+  margin: 0.75rem 0 0;
+  color: #ff0000;
+  font-weight: 700;
+}
+
 .product-card .product-price {
   display: inline-block;
   margin: auto 0 0;
