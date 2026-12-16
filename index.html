@@ -24,29 +24,6 @@
       <h2 id="welcome-title">Tu as l'argent, nous on s'occupe du reste</h2>
     </section>
 
-    <section class="special-offer" aria-labelledby="special-offer-title">
-      <h2 id="special-offer-title">Offre spéciale</h2>
-      <p>Cette offre expire dans <output id="offer-countdown">35:00</output>.</p>
-      <fieldset class="special-offer__options" id="subscription-offer-options">
-        <legend>Choisis tes abonnements</legend>
-        <label class="special-offer__option" for="offer-happiness">
-          <input id="offer-happiness" name="subscription-offer" type="checkbox" value="happiness" checked>
-          Abonnement au bonheur — 9,99 CHF par mois
-        </label>
-        <label class="special-offer__option" for="offer-notifications">
-          <input id="offer-notifications" name="subscription-offer" type="checkbox" value="notifications">
-          Notifications sans fin — 4,99 CHF par mois
-        </label>
-      </fieldset>
-      <p class="special-offer__message" id="subscription-offer-message" aria-live="polite" hidden></p>
-      <div class="special-offer__actions" id="subscription-offer-actions">
-        <button class="action-button" id="add-subscription-offer" type="button">Accepter l'offre</button>
-        <button class="special-offer__decline" id="decline-subscription-offer" type="button">
-          Non, il me manque des neurones pour comprendre cette offre
-        </button>
-      </div>
-    </section>
-
     <section class="filters-section" aria-labelledby="filters-title">
       <h2 id="filters-title">Filtres</h2>
       <!-- Les filtres seront rendus fonctionnels dans une prochaine étape JavaScript. -->
@@ -199,6 +176,68 @@
       </button>
     </section>
   </main>
+
+  <dialog
+    class="subscription-popup"
+    id="subscription-offer-popup"
+    aria-labelledby="special-offer-title"
+  >
+    <div class="subscription-popup__header">
+      <p class="subscription-popup__eyebrow">Offre spéciale</p>
+      <button
+        class="subscription-popup__close"
+        id="close-subscription-offer"
+        type="button"
+        aria-label="Fermer la fenêtre"
+      >×</button>
+    </div>
+    <h2 id="special-offer-title">Choisis tes abonnements</h2>
+    <p class="subscription-popup__countdown">
+      Cette offre expire dans <output id="offer-countdown">02:00</output>.
+    </p>
+    <fieldset class="special-offer__options" id="subscription-offer-options">
+      <legend>Choisis tes abonnements</legend>
+      <label class="special-offer__option" for="offer-happiness">
+        <input id="offer-happiness" name="subscription-offer" type="checkbox" value="happiness" checked>
+        Abonnement au bonheur — 9,99 CHF par mois
+      </label>
+      <label class="special-offer__option" for="offer-notifications">
+        <input id="offer-notifications" name="subscription-offer" type="checkbox" value="notifications">
+        Notifications sans fin — 4,99 CHF par mois
+      </label>
+    </fieldset>
+    <div class="renewal-settings" id="renewal-settings">
+      <p>Renouvellement automatique : <strong id="renewal-status">activé</strong></p>
+      <button class="renewal-settings__button" id="begin-renewal-cancellation" type="button">
+        Ne pas renouveler
+      </button>
+    </div>
+    <section
+      class="renewal-cancellation"
+      id="renewal-cancellation"
+      aria-labelledby="renewal-cancellation-title"
+      hidden
+    >
+      <h3 id="renewal-cancellation-title">Désactiver le renouvellement</h3>
+      <p id="renewal-cancellation-step" aria-live="polite"></p>
+      <p id="renewal-cancellation-question" aria-live="polite"></p>
+      <div class="renewal-cancellation__actions" id="renewal-cancellation-actions">
+        <button class="action-button" id="continue-renewal-cancellation" type="button">
+          Continuer sans renouvellement
+        </button>
+        <button class="action-button secondary-button" id="keep-renewal" type="button">
+          Garder le renouvellement
+        </button>
+      </div>
+    </section>
+    <p class="special-offer__message" id="subscription-offer-message" aria-live="polite" hidden></p>
+    <div class="special-offer__actions" id="subscription-offer-actions">
+      <button class="action-button" id="add-subscription-offer" type="button">Accepter l'offre</button>
+      <button class="special-offer__decline" id="decline-subscription-offer" type="button">
+        Non, il me manque des neurones pour comprendre cette offre
+      </button>
+    </div>
+  </dialog>
 
   <aside class="cookie-popup" id="cookie-popup" aria-labelledby="cookie-title">
     <h2 id="cookie-title">Un petit mot sur les cookies</h2>

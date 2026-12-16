@@ -83,18 +83,62 @@ main section:first-of-type h2 {
   line-height: 1.1;
 }
 
-.special-offer {
-  padding: 1rem 1.25rem;
+.subscription-popup {
+  box-sizing: border-box;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  color: #28163f;
   background: #fff;
-  border: 2px solid #e85d75;
+  border: 3px solid #43206b;
   border-radius: 1rem;
+  box-shadow: 0 1rem 3rem rgb(40 22 63 / 35%);
 }
 
-.special-offer h2 {
-  margin: 0 0 0.25rem;
+.subscription-popup::backdrop {
+  background: rgb(40 22 63 / 55%);
 }
 
-.special-offer p {
+.subscription-popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.subscription-popup__eyebrow {
+  margin: 0;
+  color: #65142e;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.subscription-popup__close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #28163f;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+.subscription-popup__close:focus-visible {
+  outline: 3px solid #e85d75;
+  outline-offset: 2px;
+}
+
+.subscription-popup h2 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.subscription-popup__countdown {
   margin: 0;
   color: #65142e;
   font-weight: 700;
@@ -122,6 +166,62 @@ main section:first-of-type h2 {
 .special-offer__option input {
   margin-top: 0.3rem;
   accent-color: #43206b;
+}
+
+.renewal-settings {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: #fff8e8;
+  border-radius: 0.5rem;
+}
+
+.renewal-settings[hidden],
+.renewal-cancellation[hidden] {
+  display: none;
+}
+
+.renewal-settings p {
+  margin: 0;
+}
+
+.renewal-settings__button {
+  padding: 0.2rem 0;
+  color: #604d72;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.renewal-settings__button:focus-visible,
+.renewal-cancellation button:focus-visible {
+  outline: 3px solid #e85d75;
+  outline-offset: 3px;
+}
+
+.renewal-cancellation {
+  margin: 0.75rem 0;
+  padding: 1rem;
+  background: #fff8e8;
+  border: 1px solid #d9c8ec;
+  border-radius: 0.75rem;
+}
+
+.renewal-cancellation h3 {
+  margin: 0 0 0.5rem;
+}
+
+.renewal-cancellation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .special-offer__message {

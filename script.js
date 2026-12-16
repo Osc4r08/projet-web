@@ -5,6 +5,9 @@ const acceptCookiesButton = document.querySelector("#accept-cookies");
 const rejectCookiesButton = document.querySelector("#reject-cookies");
 const manipulationCounter = document.querySelector("#manipulation-count");
 const cookieActions = document.querySelector(".cookie-popup__actions");
+let subscriptionRenewalEnabled = true;
+const subscriptionOfferPopup = document.querySelector("#subscription-offer-popup");
+const closeSubscriptionOfferButton = document.querySelector("#close-subscription-offer");
 
 if (
   cookiePopup &&
@@ -15,6 +18,12 @@ if (
 ) {
   const closeCookiePopup = () => {
     cookiePopup.hidden = true;
+
+    window.setTimeout(() => {
+      if (subscriptionOfferPopup && !subscriptionOfferPopup.open) {
+        subscriptionOfferPopup.showModal();
+      }
+    }, 800);
   };
 
   acceptCookiesButton.addEventListener("click", closeCookiePopup);
@@ -85,7 +94,12 @@ if (
     items.forEach((item) => {
       const listItem = document.createElement("li");
       const billingPeriod = item.period ? ` ${item.period}` : "";
-      listItem.textContent = `${item.name} — ${formatPrice(item.priceCents)}${billingPeriod}`;
+      const renewalStatus = item.period
+        ? item.renewalEnabled
+          ? " — renouvellement automatique"
+          : " — sans renouvellement automatique"
+        : "";
+      listItem.textContent = `${item.name} — ${formatPrice(item.priceCents)}${billingPeriod}${renewalStatus}`;
       list.append(listItem);
     });
   }
@@ -133,6 +147,7 @@ if (
         name: productName,
         priceCents,
         period: product.dataset.period || "",
+        renewalEnabled: Boolean(product.dataset.period) && subscriptionRenewalEnabled,
         surpriseFeeName,
         surpriseFeeCents,
       });
@@ -187,6 +202,19 @@ const addSubscriptionOfferButton = document.querySelector("#add-subscription-off
 const subscriptionOfferActions = document.querySelector("#subscription-offer-actions");
 const declineSubscriptionOfferButton = document.querySelector("#decline-subscription-offer");
 const subscriptionOfferMessage = document.querySelector("#subscription-offer-message");
+const subscriptionRenewalSettings = document.querySelector("#renewal-settings");
+const renewalStatus = document.querySelector("#renewal-status");
+const beginRenewalCancellationButton = document.querySelector("#begin-renewal-cancellation");
+const renewalCancellation = document.querySelector("#renewal-cancellation");
+const renewalCancellationStep = document.querySelector("#renewal-cancellation-step");
+const renewalCancellationQuestion = document.querySelector("#renewal-cancellation-question");
+const renewalCancellationActions = document.querySelector(
+  "#renewal-cancellation-actions"
+);
+const continueRenewalCancellationButton = document.querySelector(
+  "#continue-renewal-cancellation"
+);
+const keepRenewalButton = document.querySelector("#keep-renewal");
 
 if (offerCountdown) {
   let secondsRemaining = 2 * 60;
@@ -203,12 +231,113 @@ if (offerCountdown) {
 }
 
 if (
+  subscriptionOfferPopup &&
   subscriptionOfferOptions &&
   addSubscriptionOfferButton &&
   subscriptionOfferActions &&
   declineSubscriptionOfferButton &&
-  subscriptionOfferMessage
+  subscriptionOfferMessage &&
+  subscriptionRenewalSettings &&
+  renewalStatus &&
+  beginRenewalCancellationButton &&
+  renewalCancellation &&
+  renewalCancellationStep &&
+  renewalCancellationQuestion &&
+  renewalCancellationActions &&
+  continueRenewalCancellationButton &&
+  keepRenewalButton
 ) {
+  const cancellationQuestions = [
+    "Es-tu certain de vouloir désactiver le renouvellement automatique ?",
+    "Veux-tu vraiment arrêter le prochain renouvellement mensuel ?",
+    "Souhaites-tu continuer sans renouvellement automatique ?",
+    "Es-tu sûr de vouloir modifier cette option ?",
+    "Veux-tu confirmer l'arrêt du renouvellement ?",
+    "Souhaites-tu garder l'abonnement actif automatiquement ?",
+    "Dernière confirmation : désactiver le renouvellement ?",
+  ];
+  const continueLabels = [
+    "Continuer sans renouvellement",
+    "Oui, arrêter le renouvellement",
+    "Confirmer la désactivation",
+    "Continuer l'annulation",
+    "Je veux désactiver",
+    "Poursuivre sans renouvellement",
+    "Désactiver maintenant",
+  ];
+  const keepLabels = [
+    "Garder le renouvellement",
+    "Conserver l'abonnement",
+    "Garder le renouvellement actif",
+    "Continuer avec l'offre",
+    "Garder l'abonnement",
+    "Conserver le renouvellement",
+    "Annuler la désactivation",
+  ];
+  let cancellationStep = 0;
+
+  const renderCancellationStep = () => {
+    renewalCancellationStep.textContent =
+      `Question ${cancellationStep + 1} sur ${cancellationQuestions.length}`;
+    renewalCancellationQuestion.textContent =
+      cancellationQuestions[cancellationStep];
+    continueRenewalCancellationButton.textContent =
+      continueLabels[cancellationStep];
+    keepRenewalButton.textContent = keepLabels[cancellationStep];
+
+    const continueButtonFirst = Math.random() < 0.5;
+    const continueButtonPrimary = Math.random() < 0.5;
+    continueRenewalCancellationButton.classList.toggle(
+      "secondary-button",
+      !continueButtonPrimary
+    );
+    keepRenewalButton.classList.toggle(
+      "secondary-button",
+      continueButtonPrimary
+    );
+    renewalCancellationActions.replaceChildren(
+      ...(continueButtonFirst
+        ? [continueRenewalCancellationButton, keepRenewalButton]
+        : [keepRenewalButton, continueRenewalCancellationButton])
+    );
+  };
+
+  beginRenewalCancellationButton.addEventListener("click", () => {
+    subscriptionOfferOptions.hidden = true;
+    subscriptionOfferActions.hidden = true;
+    subscriptionRenewalSettings.hidden = true;
+    renewalCancellation.hidden = false;
+    cancellationStep = 0;
+    renderCancellationStep();
+  });
+
+  continueRenewalCancellationButton.addEventListener("click", () => {
+    if (manipulationCounter) {
+      manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
+    }
+
+    if (cancellationStep < cancellationQuestions.length - 1) {
+      cancellationStep += 1;
+      renderCancellationStep();
+      return;
+    }
+
+    subscriptionRenewalEnabled = false;
+    renewalStatus.textContent = "désactivé";
+    beginRenewalCancellationButton.disabled = true;
+    renewalCancellation.hidden = true;
+    subscriptionRenewalSettings.hidden = false;
+    subscriptionOfferOptions.hidden = false;
+    subscriptionOfferActions.hidden = false;
+  });
+
+  keepRenewalButton.addEventListener("click", () => {
+    renewalCancellation.hidden = true;
+    subscriptionRenewalSettings.hidden = false;
+    subscriptionOfferOptions.hidden = false;
+    subscriptionOfferActions.hidden = false;
+  });
+
   addSubscriptionOfferButton.addEventListener("click", () => {
     const selectedSubscriptions = Array.from(
       subscriptionOfferOptions.querySelectorAll("input:checked")
@@ -230,20 +359,18 @@ if (
     }
 
     productButtons.forEach((button) => button.click());
-    subscriptionOfferOptions.hidden = true;
-    subscriptionOfferActions.hidden = true;
-    subscriptionOfferMessage.textContent = "Abonnement ajouté au panier.";
-    subscriptionOfferMessage.hidden = false;
+    subscriptionOfferPopup.close();
   });
 
   declineSubscriptionOfferButton.addEventListener("click", () => {
-    subscriptionOfferOptions.hidden = true;
-    subscriptionOfferActions.hidden = true;
-    subscriptionOfferMessage.textContent = "Offre refusée.";
-    subscriptionOfferMessage.hidden = false;
+    subscriptionOfferPopup.close();
 
     if (manipulationCounter) {
       manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
     }
+  });
+
+  closeSubscriptionOfferButton?.addEventListener("click", () => {
+    subscriptionOfferPopup.close();
   });
 }
