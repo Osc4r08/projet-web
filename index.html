@@ -9,35 +9,41 @@
 </head>
 <body>
   <header>
-    <h1>La véritable boutique</h1>
+    <h1 data-i18n="siteTitle">La véritable boutique</h1>
     <p>
-      Manipulations subies :
+      <span data-i18n="manipulationsLabel">Manipulations subies :</span>
       <output id="manipulation-count" aria-live="polite">0</output>
     </p>
     <nav>
-      <a href="index.html">Accueil</a>
+      <a href="index.html" data-i18n="homeLink">Accueil</a>
     </nav>
+    <button
+      class="language-toggle"
+      id="language-toggle"
+      type="button"
+      aria-label="Switch to English"
+    >EN</button>
   </header>
 
   <main>
     <section aria-labelledby="welcome-title">
-      <h2 id="welcome-title">Tu as l'argent, nous on s'occupe du reste</h2>
+      <h2 id="welcome-title" data-i18n="welcomeTitle">Tu as l'argent, nous on s'occupe du reste</h2>
     </section>
 
     <section class="filters-section" aria-labelledby="filters-title">
-      <h2 id="filters-title">Filtres</h2>
+      <h2 id="filters-title" data-i18n="filtersTitle">Filtres</h2>
       <!-- Les filtres seront rendus fonctionnels dans une prochaine étape JavaScript. -->
-      <label for="category-filter">Catégorie</label>
+      <label for="category-filter" data-i18n="categoryLabel">Catégorie</label>
       <select id="category-filter" name="category">
-        <option value="all">Tous les produits</option>
-        <option value="accessories">Accessoires</option>
-        <option value="subscriptions">Abonnements</option>
-        <option value="services">Services</option>
+        <option value="all" data-i18n="categoryAll">Tous les produits</option>
+        <option value="accessories" data-i18n="categoryAccessories">Accessoires</option>
+        <option value="subscriptions" data-i18n="categorySubscriptions">Abonnements</option>
+        <option value="services" data-i18n="categoryServices">Services</option>
       </select>
     </section>
 
     <section aria-labelledby="products-title">
-      <h2 id="products-title">Nos offres incroyables</h2>
+      <h2 id="products-title" data-i18n="productsTitle">Nos offres incroyables</h2>
       <div id="product-list">
         <article
           class="product-card"
@@ -48,10 +54,10 @@
           data-surprise-fee-name="Taxe sur le bonheur"
           id="product-happiness"
         >
-          <h3>Abonnement au bonheur</h3>
-          <p>Du bonheur renouvelé automatiquement. Quelle chance !</p>
-          <p class="product-price">9,99 CHF par mois</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Abonnement au bonheur</h3>
+          <p data-product-copy="description">Du bonheur renouvelé automatiquement. Quelle chance !</p>
+          <p class="product-price" data-product-copy="price">9,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -59,12 +65,13 @@
           data-price-cents="1490"
           data-surprise-fee-cents="490"
           data-surprise-fee-name="Taxe CO₂ du bocal"
+          id="product-air"
         >
-          <h3>Air premium en bocal</h3>
-          <p>Respire comme jamais, ou presque.</p>
-          <p class="stock-warning">Plus qu'un exemplaire en stock !</p>
-          <p class="product-price">14,90 CHF</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Air premium en bocal</h3>
+          <p data-product-copy="description">Respire comme jamais, ou presque.</p>
+          <p class="stock-warning" data-product-copy="stockWarning">Plus qu'un exemplaire en stock !</p>
+          <p class="product-price" data-product-copy="price">14,90 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -72,11 +79,12 @@
           data-price-cents="350"
           data-surprise-fee-cents="80"
           data-surprise-fee-name="Licence de caféine"
+          id="product-coffee"
         >
-          <h3>DLC pour ton café</h3>
-          <p>Débloque le niveau « encore un café ».</p>
-          <p class="product-price">3,50 CHF</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">DLC pour ton café</h3>
+          <p data-product-copy="description">Débloque le niveau « encore un café ».</p>
+          <p class="product-price" data-product-copy="price">3,50 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -84,11 +92,12 @@
           data-price-cents="1990"
           data-surprise-fee-cents="599"
           data-surprise-fee-name="Prime d'urgence (même si rien ne presse)"
+          id="product-emergency"
         >
-          <h3>Pack « Urgence »</h3>
-          <p>Une solution urgente à un problème pas si urgent.</p>
-          <p class="product-price">19,90 CHF</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Pack « Urgence »</h3>
+          <p data-product-copy="description">Une solution urgente à un problème pas si urgent.</p>
+          <p class="product-price" data-product-copy="price">19,90 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -99,10 +108,10 @@
           data-surprise-fee-name="Taxe de vibration"
           id="product-notifications"
         >
-          <h3>Notifications sans fin</h3>
-          <p>Ne rate surtout rien. Même rien du tout.</p>
-          <p class="product-price">4,99 CHF par mois</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Notifications sans fin</h3>
+          <p data-product-copy="description">Ne rate surtout rien. Même rien du tout.</p>
+          <p class="product-price" data-product-copy="price">4,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -110,11 +119,12 @@
           data-price-cents="750"
           data-surprise-fee-cents="250"
           data-surprise-fee-name="Frais de sérénité (en supplément)"
+          id="product-serenity"
         >
-          <h3>Garantie de sérénité</h3>
-          <p>La sérénité n'est pas garantie, mais le paiement, si.</p>
-          <p class="product-price">7,50 CHF</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Garantie de sérénité</h3>
+          <p data-product-copy="description">La sérénité n'est pas garantie, mais le paiement, si.</p>
+          <p class="product-price" data-product-copy="price">7,50 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -122,11 +132,12 @@
           data-price-cents="1200"
           data-surprise-fee-cents="120"
           data-surprise-fee-name="Éco-contribution au vide"
+          id="product-empty-bag"
         >
-          <h3>Sac surprise vide</h3>
-          <p>Le suspense est inclus. Le contenu, moins.</p>
-          <p class="product-price">12,00 CHF</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Sac surprise vide</h3>
+          <p data-product-copy="description">Le suspense est inclus. Le contenu, moins.</p>
+          <p class="product-price" data-product-copy="price">12,00 CHF</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
         <article
           class="product-card"
@@ -135,25 +146,28 @@
           data-period="par mois"
           data-surprise-fee-cents="30"
           data-surprise-fee-name="Taxe sur les bonnes nouvelles"
+          id="product-monthly-news"
         >
-          <h3>Bonnes nouvelles mensuelles</h3>
-          <p>Une bonne nouvelle par mois, sous réserve de disponibilité.</p>
-          <p class="product-price">2,99 CHF par mois</p>
-          <button class="action-button add-to-cart" type="button">Ajouter au panier</button>
+          <h3 data-product-copy="name">Bonnes nouvelles mensuelles</h3>
+          <p data-product-copy="description">Une bonne nouvelle par mois, sous réserve de disponibilité.</p>
+          <p class="product-price" data-product-copy="price">2,99 CHF par mois</p>
+          <button class="action-button add-to-cart" type="button" data-i18n="addToCart">Ajouter au panier</button>
         </article>
       </div>
     </section>
 
     <section class="cart-section" aria-labelledby="cart-title">
-      <h2 id="cart-title">Ton panier (<output id="cart-count">0</output>)</h2>
-      <p id="cart-empty">Il est vide. Pour l'instant, tu ne dois rien à personne.</p>
+      <h2 id="cart-title">
+        <span data-i18n="cartTitleBefore">Ton panier (</span><output id="cart-count">0</output><span data-i18n="cartTitleAfter">)</span>
+      </h2>
+      <p id="cart-empty" data-i18n="cartEmpty">Il est vide. Pour l'instant, tu ne dois rien à personne.</p>
       <ul id="cart-items" aria-live="polite"></ul>
-      <p>Sous-total : <output id="cart-subtotal">0,00 CHF</output></p>
+      <p><span data-i18n="subtotalLabel">Sous-total :</span> <output id="cart-subtotal">0,00 CHF</output></p>
       <div class="cart-actions">
-        <button class="action-button secondary-button" id="clear-cart" type="button" disabled>
+        <button class="action-button secondary-button" id="clear-cart" type="button" disabled data-i18n="clearCart">
           Vider le panier
         </button>
-        <button class="action-button" id="checkout-button" type="button" disabled>
+        <button class="action-button" id="checkout-button" type="button" disabled data-i18n="checkout">
           Passer à la caisse
         </button>
       </div>
@@ -166,12 +180,12 @@
       aria-live="polite"
       hidden
     >
-      <h2 id="checkout-title">Le ticket qui arrive un peu tard</h2>
+      <h2 id="checkout-title" data-i18n="checkoutTitle">Le ticket qui arrive un peu tard</h2>
       <ul id="receipt-items"></ul>
-      <p>Sous-total : <output id="receipt-subtotal">0,00 CHF</output></p>
-      <p>Total : <output id="receipt-total">0,00 CHF</output></p>
-      <p>Démo : aucun paiement réel ne sera effectué.</p>
-      <button class="action-button secondary-button" id="return-to-shop" type="button">
+      <p><span data-i18n="subtotalLabel">Sous-total :</span> <output id="receipt-subtotal">0,00 CHF</output></p>
+      <p><span data-i18n="totalLabel">Total :</span> <output id="receipt-total">0,00 CHF</output></p>
+      <p data-i18n="demoDisclaimer">Démo : aucun paiement réel ne sera effectué.</p>
+      <button class="action-button secondary-button" id="return-to-shop" type="button" data-i18n="returnToShop">
         Retourner à la boutique
       </button>
     </section>
@@ -183,32 +197,39 @@
     aria-labelledby="special-offer-title"
   >
     <div class="subscription-popup__header">
-      <p class="subscription-popup__eyebrow">Offre spéciale</p>
+      <p class="subscription-popup__eyebrow" data-i18n="specialOffer">Offre spéciale</p>
+      <button
+        class="language-toggle language-toggle--popup"
+        type="button"
+        aria-label="Passer en anglais"
+      >EN</button>
       <button
         class="subscription-popup__close"
         id="close-subscription-offer"
         type="button"
         aria-label="Fermer la fenêtre"
+        data-i18n-aria-label="closeOffer"
       >×</button>
     </div>
-    <h2 id="special-offer-title">Choisis tes abonnements</h2>
+    <h2 id="special-offer-title" data-i18n="chooseSubscriptions">Choisis tes abonnements</h2>
     <p class="subscription-popup__countdown">
-      Cette offre expire dans <output id="offer-countdown">02:00</output>.
+      <span data-i18n="offerExpiresBefore">Cette offre expire dans</span>
+      <output id="offer-countdown">02:00</output><span data-i18n="offerExpiresAfter">.</span>
     </p>
     <fieldset class="special-offer__options" id="subscription-offer-options">
-      <legend>Choisis tes abonnements</legend>
+      <legend data-i18n="chooseSubscriptions">Choisis tes abonnements</legend>
       <label class="special-offer__option" for="offer-happiness">
         <input id="offer-happiness" name="subscription-offer" type="checkbox" value="happiness" checked>
-        Abonnement au bonheur — 9,99 CHF par mois
+        <span data-i18n="offerHappiness">Abonnement au bonheur — 9,99 CHF par mois</span>
       </label>
       <label class="special-offer__option" for="offer-notifications">
         <input id="offer-notifications" name="subscription-offer" type="checkbox" value="notifications">
-        Notifications sans fin — 4,99 CHF par mois
+        <span data-i18n="offerNotifications">Notifications sans fin — 4,99 CHF par mois</span>
       </label>
     </fieldset>
     <div class="renewal-settings" id="renewal-settings">
-      <p>Renouvellement automatique : <strong id="renewal-status">activé</strong></p>
-      <button class="renewal-settings__button" id="begin-renewal-cancellation" type="button">
+      <p><span data-i18n="renewalLabel">Renouvellement automatique :</span> <strong id="renewal-status">activé</strong></p>
+      <button class="renewal-settings__button" id="begin-renewal-cancellation" type="button" data-i18n="disableRenewal">
         Ne pas renouveler
       </button>
     </div>
@@ -218,38 +239,38 @@
       aria-labelledby="renewal-cancellation-title"
       hidden
     >
-      <h3 id="renewal-cancellation-title">Désactiver le renouvellement</h3>
+      <h3 id="renewal-cancellation-title" data-i18n="cancelRenewalTitle">Désactiver le renouvellement</h3>
       <p id="renewal-cancellation-step" aria-live="polite"></p>
       <p id="renewal-cancellation-question" aria-live="polite"></p>
       <div class="renewal-cancellation__actions" id="renewal-cancellation-actions">
-        <button class="action-button" id="continue-renewal-cancellation" type="button">
+        <button class="action-button" id="continue-renewal-cancellation" type="button" data-i18n="continueWithoutRenewal">
           Continuer sans renouvellement
         </button>
-        <button class="action-button secondary-button" id="keep-renewal" type="button">
+        <button class="action-button secondary-button" id="keep-renewal" type="button" data-i18n="keepRenewal">
           Garder le renouvellement
         </button>
       </div>
     </section>
     <p class="special-offer__message" id="subscription-offer-message" aria-live="polite" hidden></p>
     <div class="special-offer__actions" id="subscription-offer-actions">
-      <button class="action-button" id="add-subscription-offer" type="button">Accepter l'offre</button>
-      <button class="special-offer__decline" id="decline-subscription-offer" type="button">
+      <button class="action-button" id="add-subscription-offer" type="button" data-i18n="acceptOffer">Accepter l'offre</button>
+      <button class="special-offer__decline" id="decline-subscription-offer" type="button" data-i18n="declineOffer">
         Non, il me manque des neurones pour comprendre cette offre
       </button>
     </div>
   </dialog>
 
   <aside class="cookie-popup" id="cookie-popup" aria-labelledby="cookie-title">
-    <h2 id="cookie-title">Un petit mot sur les cookies</h2>
-    <p>Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.</p>
+    <h2 id="cookie-title" data-i18n="cookieTitle">Un petit mot sur les cookies</h2>
+    <p data-i18n="cookieDescription">Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.</p>
     <div class="cookie-popup__actions">
-      <button id="accept-cookies" type="button">Accepter</button>
-      <button id="reject-cookies" type="button">Refuser</button>
+      <button id="accept-cookies" type="button" data-i18n="acceptCookies">Accepter</button>
+      <button id="reject-cookies" type="button" data-i18n="rejectCookies">Refuser</button>
     </div>
   </aside>
 
   <footer>
-    <p>Oscar Maillard · 3MOCINF1 · Gymnase du Bugnon</p>
+    <p data-i18n="footerCredit">Oscar Maillard · 3MOCINF1 · Gymnase du Bugnon</p>
   </footer>
 </body>
 </html>

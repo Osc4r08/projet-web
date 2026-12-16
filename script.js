@@ -1,5 +1,355 @@
 // Le script de tout le site, chargé par chaque page avec defer.
 
+const translations = {
+  fr: {
+    pageTitle: "La véritable boutique",
+    subscriptionPeriod: "par mois",
+    renewalEnabled: "activé",
+    renewalDisabled: "désactivé",
+    renewalAutomatic: "renouvellement automatique",
+    renewalOff: "sans renouvellement automatique",
+    ui: {
+      siteTitle: "La véritable boutique",
+      manipulationsLabel: "Manipulations subies :",
+      homeLink: "Accueil",
+      languageToggle: "EN",
+      languageToggleLabel: "Passer en anglais",
+      welcomeTitle: "Tu as l'argent, nous on s'occupe du reste",
+      filtersTitle: "Filtres",
+      categoryLabel: "Catégorie",
+      categoryAll: "Tous les produits",
+      categoryAccessories: "Accessoires",
+      categorySubscriptions: "Abonnements",
+      categoryServices: "Services",
+      productsTitle: "Nos offres incroyables",
+      addToCart: "Ajouter au panier",
+      cartTitleBefore: "Ton panier (",
+      cartTitleAfter: ")",
+      cartEmpty: "Il est vide. Pour l'instant, tu ne dois rien à personne.",
+      subtotalLabel: "Sous-total :",
+      clearCart: "Vider le panier",
+      checkout: "Passer à la caisse",
+      checkoutTitle: "Le ticket qui arrive un peu tard",
+      totalLabel: "Total :",
+      demoDisclaimer: "Démo : aucun paiement réel ne sera effectué.",
+      returnToShop: "Retourner à la boutique",
+      specialOffer: "Offre spéciale",
+      closeOffer: "Fermer la fenêtre",
+      chooseSubscriptions: "Choisis tes abonnements",
+      offerExpiresBefore: "Cette offre expire dans",
+      offerExpiresAfter: ".",
+      offerHappiness: "Abonnement au bonheur — 9,99 CHF par mois",
+      offerNotifications: "Notifications sans fin — 4,99 CHF par mois",
+      renewalLabel: "Renouvellement automatique :",
+      disableRenewal: "Ne pas renouveler",
+      cancelRenewalTitle: "Désactiver le renouvellement",
+      continueWithoutRenewal: "Continuer sans renouvellement",
+      keepRenewal: "Garder le renouvellement",
+      acceptOffer: "Accepter l'offre",
+      declineOffer: "Non, il me manque des neurones pour comprendre cette offre",
+      cookieTitle: "Un petit mot sur les cookies",
+      cookieDescription: "Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.",
+      acceptCookies: "Accepter",
+      rejectCookies: "Refuser",
+      footerCredit: "Oscar Maillard · 3MOCINF1 · Gymnase du Bugnon",
+    },
+    messages: {
+      selectSubscription: "Sélectionne au moins un abonnement.",
+    },
+    question: "Question",
+    of: "sur",
+    cancellationQuestions: [
+      "Es-tu certain de vouloir désactiver le renouvellement automatique ?",
+      "Veux-tu vraiment arrêter le prochain renouvellement mensuel ?",
+      "Souhaites-tu continuer sans renouvellement automatique ?",
+      "Es-tu sûr de vouloir modifier cette option ?",
+      "Veux-tu confirmer l'arrêt du renouvellement ?",
+      "Souhaites-tu garder l'abonnement actif automatiquement ?",
+      "Dernière confirmation : désactiver le renouvellement ?",
+    ],
+    continueLabels: [
+      "Continuer sans renouvellement",
+      "Oui, arrêter le renouvellement",
+      "Confirmer la désactivation",
+      "Continuer l'annulation",
+      "Je veux désactiver",
+      "Poursuivre sans renouvellement",
+      "Désactiver maintenant",
+    ],
+    keepLabels: [
+      "Garder le renouvellement",
+      "Conserver l'abonnement",
+      "Garder le renouvellement actif",
+      "Continuer avec l'offre",
+      "Garder l'abonnement",
+      "Conserver le renouvellement",
+      "Annuler la désactivation",
+    ],
+    products: {
+      "product-happiness": {
+        name: "Abonnement au bonheur",
+        description: "Du bonheur renouvelé automatiquement. Quelle chance !",
+        price: "9,99 CHF par mois",
+        period: "par mois",
+        surpriseFeeName: "Taxe sur le bonheur",
+      },
+      "product-air": {
+        name: "Air premium en bocal",
+        description: "Respire comme jamais, ou presque.",
+        price: "14,90 CHF",
+        surpriseFeeName: "Taxe CO₂ du bocal",
+        stockWarning: "Plus qu'un exemplaire en stock !",
+      },
+      "product-coffee": {
+        name: "DLC pour ton café",
+        description: "Débloque le niveau « encore un café ».",
+        price: "3,50 CHF",
+        surpriseFeeName: "Licence de caféine",
+      },
+      "product-emergency": {
+        name: "Pack « Urgence »",
+        description: "Une solution urgente à un problème pas si urgent.",
+        price: "19,90 CHF",
+        surpriseFeeName: "Prime d'urgence (même si rien ne presse)",
+      },
+      "product-notifications": {
+        name: "Notifications sans fin",
+        description: "Ne rate surtout rien. Même rien du tout.",
+        price: "4,99 CHF par mois",
+        period: "par mois",
+        surpriseFeeName: "Taxe de vibration",
+      },
+      "product-serenity": {
+        name: "Garantie de sérénité",
+        description: "La sérénité n'est pas garantie, mais le paiement, si.",
+        price: "7,50 CHF",
+        surpriseFeeName: "Frais de sérénité (en supplément)",
+      },
+      "product-empty-bag": {
+        name: "Sac surprise vide",
+        description: "Le suspense est inclus. Le contenu, moins.",
+        price: "12,00 CHF",
+        surpriseFeeName: "Éco-contribution au vide",
+      },
+      "product-monthly-news": {
+        name: "Bonnes nouvelles mensuelles",
+        description: "Une bonne nouvelle par mois, sous réserve de disponibilité.",
+        price: "2,99 CHF par mois",
+        period: "par mois",
+        surpriseFeeName: "Taxe sur les bonnes nouvelles",
+      },
+    },
+  },
+  en: {
+    pageTitle: "The Real Shop",
+    subscriptionPeriod: "per month",
+    renewalEnabled: "on",
+    renewalDisabled: "off",
+    renewalAutomatic: "automatic renewal",
+    renewalOff: "no automatic renewal",
+    ui: {
+      siteTitle: "The Real Shop",
+      manipulationsLabel: "Manipulations experienced:",
+      homeLink: "Home",
+      languageToggle: "FR",
+      languageToggleLabel: "Switch to French",
+      welcomeTitle: "You've got the money; we'll take it from here",
+      filtersTitle: "Filters",
+      categoryLabel: "Category",
+      categoryAll: "All products",
+      categoryAccessories: "Accessories",
+      categorySubscriptions: "Subscriptions",
+      categoryServices: "Services",
+      productsTitle: "Our amazing offers",
+      addToCart: "Add to cart",
+      cartTitleBefore: "Your cart (",
+      cartTitleAfter: ")",
+      cartEmpty: "It's empty. For now, you don't owe anyone anything.",
+      subtotalLabel: "Subtotal:",
+      clearCart: "Empty cart",
+      checkout: "Go to checkout",
+      checkoutTitle: "The receipt that arrives a little too late",
+      totalLabel: "Total:",
+      demoDisclaimer: "Demo: no real payment will be made.",
+      returnToShop: "Return to shop",
+      specialOffer: "Special offer",
+      closeOffer: "Close offer window",
+      chooseSubscriptions: "Choose your subscriptions",
+      offerExpiresBefore: "This offer expires in",
+      offerExpiresAfter: ".",
+      offerHappiness: "Happiness Subscription — CHF 9.99 per month",
+      offerNotifications: "Endless Notifications — CHF 4.99 per month",
+      renewalLabel: "Automatic renewal:",
+      disableRenewal: "Don't renew",
+      cancelRenewalTitle: "Turn off renewal",
+      continueWithoutRenewal: "Continue without renewal",
+      keepRenewal: "Keep renewal",
+      acceptOffer: "Accept offer",
+      declineOffer: "No, I don't have enough brain cells to understand this offer",
+      cookieTitle: "A quick note about cookies",
+      cookieDescription: "Demo: no cookies are stored. Choose an option to close this message.",
+      acceptCookies: "Accept",
+      rejectCookies: "Reject",
+      footerCredit: "Oscar Maillard · 3MOCINF1 · Gymnase du Bugnon",
+    },
+    messages: {
+      selectSubscription: "Select at least one subscription.",
+    },
+    question: "Question",
+    of: "of",
+    cancellationQuestions: [
+      "Are you sure you want to turn off automatic renewal?",
+      "Do you really want to stop the next monthly renewal?",
+      "Would you like to continue without automatic renewal?",
+      "Are you sure you want to change this setting?",
+      "Do you confirm that you want to stop renewal?",
+      "Would you rather keep the subscription renewing automatically?",
+      "Last confirmation: turn off renewal?",
+    ],
+    continueLabels: [
+      "Continue without renewal",
+      "Yes, stop renewal",
+      "Confirm deactivation",
+      "Continue cancellation",
+      "I want to turn it off",
+      "Proceed without renewal",
+      "Turn off now",
+    ],
+    keepLabels: [
+      "Keep renewal",
+      "Keep the subscription",
+      "Keep automatic renewal on",
+      "Continue with the offer",
+      "Keep subscription",
+      "Keep renewal enabled",
+      "Cancel deactivation",
+    ],
+    products: {
+      "product-happiness": {
+        name: "Happiness Subscription",
+        description: "Happiness, automatically renewed. Lucky you!",
+        price: "CHF 9.99 per month",
+        period: "per month",
+        surpriseFeeName: "Happiness tax",
+      },
+      "product-air": {
+        name: "Premium Air in a Jar",
+        description: "Breathe like never before. Almost.",
+        price: "CHF 14.90",
+        surpriseFeeName: "Jar CO₂ tax",
+        stockWarning: "Only one left in stock!",
+      },
+      "product-coffee": {
+        name: "Coffee DLC",
+        description: "Unlock the “one more coffee” level.",
+        price: "CHF 3.50",
+        surpriseFeeName: "Caffeine license",
+      },
+      "product-emergency": {
+        name: "“Emergency” Pack",
+        description: "An urgent solution to a not-so-urgent problem.",
+        price: "CHF 19.90",
+        surpriseFeeName: "Emergency premium (even when nothing is urgent)",
+      },
+      "product-notifications": {
+        name: "Endless Notifications",
+        description: "Don't miss a thing. Even when there's nothing to miss.",
+        price: "CHF 4.99 per month",
+        period: "per month",
+        surpriseFeeName: "Vibration tax",
+      },
+      "product-serenity": {
+        name: "Peace of Mind Guarantee",
+        description: "Peace of mind isn't guaranteed, but payment is.",
+        price: "CHF 7.50",
+        surpriseFeeName: "Serenity fee (extra)",
+      },
+      "product-empty-bag": {
+        name: "Empty Surprise Bag",
+        description: "Suspense is included. The contents, less so.",
+        price: "CHF 12.00",
+        surpriseFeeName: "Eco-contribution to emptiness",
+      },
+      "product-monthly-news": {
+        name: "Monthly Good News",
+        description: "One piece of good news each month, subject to availability.",
+        price: "CHF 2.99 per month",
+        period: "per month",
+        surpriseFeeName: "Tax on good news",
+      },
+    },
+  },
+};
+
+let currentLanguage = document.documentElement.lang === "en" ? "en" : "fr";
+let subscriptionOfferMessageKey = "";
+const languageToggles = document.querySelectorAll(".language-toggle");
+
+function applyLanguage() {
+  const translation = translations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
+  document.title = translation.pageTitle;
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const text = translation.ui[element.dataset.i18n];
+    if (typeof text !== "string") {
+      console.error("Missing interface translation.", element.dataset.i18n);
+      return;
+    }
+
+    element.textContent = text;
+  });
+
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const label = translation.ui[element.dataset.i18nAriaLabel];
+    if (typeof label !== "string") {
+      console.error("Missing accessible-label translation.", element.dataset.i18nAriaLabel);
+      return;
+    }
+
+    element.setAttribute("aria-label", label);
+  });
+
+  document.querySelectorAll(".product-card").forEach((product) => {
+    const productTranslation = translation.products[product.id];
+    if (!productTranslation) {
+      console.error("Missing product translation.", product.id);
+      return;
+    }
+
+    product.querySelectorAll("[data-product-copy]").forEach((element) => {
+      const text = productTranslation[element.dataset.productCopy];
+      if (typeof text !== "string") {
+        console.error("Missing product text translation.", product.id, element.dataset.productCopy);
+        return;
+      }
+
+      element.textContent = text;
+    });
+
+    product.dataset.surpriseFeeName = productTranslation.surpriseFeeName;
+    product.dataset.period = productTranslation.period || "";
+  });
+
+  languageToggles.forEach((toggle) => {
+    toggle.textContent = translation.ui.languageToggle;
+    toggle.setAttribute("aria-label", translation.ui.languageToggleLabel);
+  });
+
+  if (renewalStatus) {
+    renewalStatus.textContent = subscriptionRenewalEnabled
+      ? translation.renewalEnabled
+      : translation.renewalDisabled;
+  }
+
+  if (subscriptionOfferMessage && subscriptionOfferMessageKey) {
+    subscriptionOfferMessage.textContent =
+      translation.messages[subscriptionOfferMessageKey];
+  }
+
+  document.dispatchEvent(new Event("languagechange"));
+}
+
 const cookiePopup = document.querySelector("#cookie-popup");
 const acceptCookiesButton = document.querySelector("#accept-cookies");
 const rejectCookiesButton = document.querySelector("#reject-cookies");
@@ -83,33 +433,60 @@ if (
 ) {
   const cart = [];
   const surpriseFeeProbability = 0.5;
+  let receiptSurpriseFees = [];
+  let receiptSubtotalCents = 0;
+  let receiptTotalCents = 0;
 
   function formatPrice(priceInCents) {
-    return `${(priceInCents / 100).toFixed(2).replace(".", ",")} CHF`;
+    const price = (priceInCents / 100).toFixed(2);
+    return currentLanguage === "fr"
+      ? `${price.replace(".", ",")} CHF`
+      : `CHF ${price}`;
   }
 
   function fillItemList(list, items) {
     list.replaceChildren();
 
     items.forEach((item) => {
+      const productTranslation = translations[currentLanguage].products[item.productId];
+      if (!productTranslation) {
+        console.error("Missing product translation in list.", item.productId);
+        return;
+      }
+
       const listItem = document.createElement("li");
-      const billingPeriod = item.period ? ` ${item.period}` : "";
-      const renewalStatus = item.period
-        ? item.renewalEnabled
-          ? " — renouvellement automatique"
-          : " — sans renouvellement automatique"
+      const billingPeriod = item.isSubscription
+        ? ` ${translations[currentLanguage].subscriptionPeriod}`
         : "";
-      listItem.textContent = `${item.name} — ${formatPrice(item.priceCents)}${billingPeriod}${renewalStatus}`;
+      const renewalLabel = item.isSubscription
+        ? item.renewalEnabled
+          ? ` — ${translations[currentLanguage].renewalAutomatic}`
+          : ` — ${translations[currentLanguage].renewalOff}`
+        : "";
+      listItem.textContent = `${productTranslation.name} — ${formatPrice(item.priceCents)}${billingPeriod}${renewalLabel}`;
       list.append(listItem);
     });
   }
 
   function addSurpriseFeesToReceipt(items) {
     items.forEach((item) => {
+      const productTranslation = translations[currentLanguage].products[item.productId];
+      if (!productTranslation) {
+        console.error("Missing product translation for receipt fee.", item.productId);
+        return;
+      }
+
       const listItem = document.createElement("li");
-      listItem.textContent = `${item.surpriseFeeName} — ${formatPrice(item.surpriseFeeCents)}`;
+      listItem.textContent = `${productTranslation.surpriseFeeName} — ${formatPrice(item.surpriseFeeCents)}`;
       receiptItemsList.append(listItem);
     });
+  }
+
+  function renderReceipt() {
+    fillItemList(receiptItemsList, cart);
+    addSurpriseFeesToReceipt(receiptSurpriseFees);
+    receiptSubtotal.value = formatPrice(receiptSubtotalCents);
+    receiptTotal.value = formatPrice(receiptTotalCents);
   }
 
   function updateCart() {
@@ -126,12 +503,17 @@ if (
   addToCartButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const product = button.closest(".product-card");
-      const productName = product?.querySelector("h3")?.textContent?.trim();
+      const productTranslation = product
+        ? translations[currentLanguage].products[product.id]
+        : undefined;
+      const productName = productTranslation?.name;
       const priceCents = Number(product?.dataset.priceCents);
-      const surpriseFeeName = product?.dataset.surpriseFeeName?.trim();
+      const surpriseFeeName = productTranslation?.surpriseFeeName;
       const surpriseFeeCents = Number(product?.dataset.surpriseFeeCents);
+      const productId = product?.id;
 
       if (
+        !productId ||
         !productName ||
         !Number.isSafeInteger(priceCents) ||
         priceCents < 0 ||
@@ -144,11 +526,10 @@ if (
       }
 
       cart.push({
-        name: productName,
+        productId,
         priceCents,
-        period: product.dataset.period || "",
+        isSubscription: Boolean(product.dataset.period),
         renewalEnabled: Boolean(product.dataset.period) && subscriptionRenewalEnabled,
-        surpriseFeeName,
         surpriseFeeCents,
       });
       checkoutSummary.hidden = true;
@@ -177,10 +558,10 @@ if (
       0
     );
 
-    fillItemList(receiptItemsList, cart);
-    addSurpriseFeesToReceipt(surpriseFees);
-    receiptSubtotal.value = formatPrice(subtotalCents);
-    receiptTotal.value = formatPrice(subtotalCents + surpriseFeeTotalCents);
+    receiptSurpriseFees = surpriseFees;
+    receiptSubtotalCents = subtotalCents;
+    receiptTotalCents = subtotalCents + surpriseFeeTotalCents;
+    renderReceipt();
     checkoutSummary.hidden = false;
     checkoutButton.disabled = true;
     manipulationCounter.value = String(
@@ -191,6 +572,13 @@ if (
   returnToShopButton.addEventListener("click", () => {
     checkoutSummary.hidden = true;
     checkoutButton.disabled = cart.length === 0;
+  });
+
+  document.addEventListener("languagechange", () => {
+    updateCart();
+    if (!checkoutSummary.hidden) {
+      renderReceipt();
+    }
   });
 
   updateCart();
@@ -247,43 +635,17 @@ if (
   continueRenewalCancellationButton &&
   keepRenewalButton
 ) {
-  const cancellationQuestions = [
-    "Es-tu certain de vouloir désactiver le renouvellement automatique ?",
-    "Veux-tu vraiment arrêter le prochain renouvellement mensuel ?",
-    "Souhaites-tu continuer sans renouvellement automatique ?",
-    "Es-tu sûr de vouloir modifier cette option ?",
-    "Veux-tu confirmer l'arrêt du renouvellement ?",
-    "Souhaites-tu garder l'abonnement actif automatiquement ?",
-    "Dernière confirmation : désactiver le renouvellement ?",
-  ];
-  const continueLabels = [
-    "Continuer sans renouvellement",
-    "Oui, arrêter le renouvellement",
-    "Confirmer la désactivation",
-    "Continuer l'annulation",
-    "Je veux désactiver",
-    "Poursuivre sans renouvellement",
-    "Désactiver maintenant",
-  ];
-  const keepLabels = [
-    "Garder le renouvellement",
-    "Conserver l'abonnement",
-    "Garder le renouvellement actif",
-    "Continuer avec l'offre",
-    "Garder l'abonnement",
-    "Conserver le renouvellement",
-    "Annuler la désactivation",
-  ];
   let cancellationStep = 0;
 
   const renderCancellationStep = () => {
+    const translation = translations[currentLanguage];
     renewalCancellationStep.textContent =
-      `Question ${cancellationStep + 1} sur ${cancellationQuestions.length}`;
+      `${translation.question} ${cancellationStep + 1} ${translation.of} ${translation.cancellationQuestions.length}`;
     renewalCancellationQuestion.textContent =
-      cancellationQuestions[cancellationStep];
+      translation.cancellationQuestions[cancellationStep];
     continueRenewalCancellationButton.textContent =
-      continueLabels[cancellationStep];
-    keepRenewalButton.textContent = keepLabels[cancellationStep];
+      translation.continueLabels[cancellationStep];
+    keepRenewalButton.textContent = translation.keepLabels[cancellationStep];
 
     const continueButtonFirst = Math.random() < 0.5;
     const continueButtonPrimary = Math.random() < 0.5;
@@ -302,6 +664,12 @@ if (
     );
   };
 
+  document.addEventListener("languagechange", () => {
+    if (!renewalCancellation.hidden) {
+      renderCancellationStep();
+    }
+  });
+
   beginRenewalCancellationButton.addEventListener("click", () => {
     subscriptionOfferOptions.hidden = true;
     subscriptionOfferActions.hidden = true;
@@ -316,14 +684,17 @@ if (
       manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
     }
 
-    if (cancellationStep < cancellationQuestions.length - 1) {
+    if (
+      cancellationStep <
+      translations[currentLanguage].cancellationQuestions.length - 1
+    ) {
       cancellationStep += 1;
       renderCancellationStep();
       return;
     }
 
     subscriptionRenewalEnabled = false;
-    renewalStatus.textContent = "désactivé";
+    renewalStatus.textContent = translations[currentLanguage].renewalDisabled;
     beginRenewalCancellationButton.disabled = true;
     renewalCancellation.hidden = true;
     subscriptionRenewalSettings.hidden = false;
@@ -344,7 +715,9 @@ if (
     );
 
     if (selectedSubscriptions.length === 0) {
-      subscriptionOfferMessage.textContent = "Sélectionne au moins un abonnement.";
+      subscriptionOfferMessageKey = "selectSubscription";
+      subscriptionOfferMessage.textContent =
+        translations[currentLanguage].messages[subscriptionOfferMessageKey];
       subscriptionOfferMessage.hidden = false;
       return;
     }
@@ -358,6 +731,7 @@ if (
       return;
     }
 
+    subscriptionOfferMessageKey = "";
     productButtons.forEach((button) => button.click());
     subscriptionOfferPopup.close();
   });
@@ -374,3 +748,12 @@ if (
     subscriptionOfferPopup.close();
   });
 }
+
+languageToggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+    applyLanguage();
+  });
+});
+
+applyLanguage();

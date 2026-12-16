@@ -53,8 +53,38 @@ nav a:hover {
   color: #f5bc35;
 }
 
+.language-toggle {
+  min-width: 3rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.65rem;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-toggle:hover {
+  color: #28163f;
+  background: #f5bc35;
+  border-color: #f5bc35;
+}
+
+.language-toggle--popup {
+  color: #43206b;
+  border-color: #43206b;
+}
+
+.language-toggle--popup:hover {
+  color: #fff;
+  background: #43206b;
+}
+
 nav a:focus-visible,
-select:focus-visible {
+select:focus-visible,
+.language-toggle:focus-visible {
   outline: 3px solid #e85d75;
   outline-offset: 3px;
 }
