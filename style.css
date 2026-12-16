@@ -445,6 +445,50 @@ select {
   outline-offset: 3px;
 }
 
+.mechanism-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.5rem;
+}
+
+.mechanism-list li::marker {
+  color: #43206b;
+  font-weight: 700;
+}
+
+.mechanism-card {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 2px solid #43206b;
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 #d9c8ec;
+}
+
+.mechanism-card h3 {
+  margin-top: 0;
+}
+
+.mechanism-card p:last-child {
+  margin-bottom: 0;
+}
+
+.mechanism-note {
+  padding: 1rem 1.25rem;
+  background: #eee3fa;
+  border-left: 4px solid #43206b;
+  border-radius: 0.5rem;
+}
+
+main a {
+  color: #43206b;
+  text-underline-offset: 0.2em;
+}
+
+main a:focus-visible {
+  outline: 3px solid #e85d75;
+  outline-offset: 3px;
+}
+
 footer {
   padding: 1rem;
   color: #fff;

@@ -12,6 +12,7 @@ const translations = {
       siteTitle: "La véritable boutique",
       manipulationsLabel: "Manipulations subies :",
       homeLink: "Accueil",
+      navigationLabel: "Navigation principale",
       languageToggle: "EN",
       languageToggleLabel: "Passer en anglais",
       welcomeTitle: "Tu as l'argent, nous on s'occupe du reste",
@@ -22,6 +23,27 @@ const translations = {
       categorySubscriptions: "Abonnements",
       categoryServices: "Services",
       productsTitle: "Nos offres incroyables",
+      mechanismsLink: "Les mécanismes",
+      mechanismsPageTitle: "Les mécanismes des dark patterns",
+      mechanismsHeading: "Comment cette boutique influence tes choix",
+      mechanismsIntro: "Les exemples ci-dessous sont volontairement mis en scène dans cette boutique fictive. Les repérer aide à comprendre comment une interface peut compliquer un refus ou encourager un achat.",
+      mechanismsListHeading: "Quelques procédés à repérer",
+      mechanismFeesTitle: "Frais ajoutés tardivement",
+      mechanismFeesText: "Le prix affiché ne révèle pas les frais supplémentaires éventuels, qui ne sont ajoutés qu'au moment du ticket. Le coût total devient visible trop tard.",
+      mechanismPreselectionTitle: "Abonnement précoché",
+      mechanismPreselectionText: "Une option d'abonnement est déjà cochée dans la fenêtre d'offre. Un choix par défaut peut amener à accepter un service sans l'avoir choisi activement.",
+      mechanismUrgencyTitle: "Pression de temps et de stock",
+      mechanismUrgencyText: "Le compte à rebours et le message de stock limité donnent l'impression qu'il faut décider immédiatement, même dans cette boutique de démonstration.",
+      mechanismShamingTitle: "Refus culpabilisant",
+      mechanismShamingText: "Le texte du bouton de refus se moque de la personne qui décline l'offre. Cette formulation cherche à rendre le refus inconfortable.",
+      mechanismMovingButtonTitle: "Bouton de refus qui se déplace",
+      mechanismMovingButtonText: "Le bouton « Refuser » esquive le pointeur de la souris. Cette obstruction rend le choix plus difficile, même si le bouton reste utilisable au clavier.",
+      mechanismCancellationTitle: "Annulation compliquée",
+      mechanismCancellationText: "Désactiver le renouvellement demande plusieurs confirmations. Multiplier les obstacles rend la sortie du service plus difficile que l'inscription.",
+      mechanismsTakeawayHeading: "À retenir",
+      mechanismsTakeawayText: "Ces procédés sont volontairement exagérés ici pour être repérés et expliqués. Dans un vrai service, les prix et les choix devraient être clairs, et le refus ou l'annulation simples.",
+      mechanismsVideoLink: "Voir la vidéo sur les dark patterns",
+      mechanismsOtherLanguage: "Lire cette page en anglais",
       videoTitle: "Vidéo : How Dark Patterns Trick You Online",
       videoSourceLabel: "Source vidéo :",
       addToCart: "Ajouter au panier",
@@ -153,6 +175,7 @@ const translations = {
       siteTitle: "The Real Shop",
       manipulationsLabel: "Manipulations experienced:",
       homeLink: "Home",
+      navigationLabel: "Main navigation",
       languageToggle: "FR",
       languageToggleLabel: "Switch to French",
       welcomeTitle: "You've got the money; we'll take it from here",
@@ -163,6 +186,27 @@ const translations = {
       categorySubscriptions: "Subscriptions",
       categoryServices: "Services",
       productsTitle: "Our amazing offers",
+      mechanismsLink: "Patterns used",
+      mechanismsPageTitle: "Dark patterns used in this shop",
+      mechanismsHeading: "How this shop influences your choices",
+      mechanismsIntro: "The examples below are deliberately staged in this fictional shop. Spotting them helps explain how an interface can make refusal harder or encourage a purchase.",
+      mechanismsListHeading: "A few patterns to spot",
+      mechanismFeesTitle: "Fees added late",
+      mechanismFeesText: "The displayed price does not reveal possible extra fees, which are only added to the receipt. The total cost becomes visible too late.",
+      mechanismPreselectionTitle: "Preselected subscription",
+      mechanismPreselectionText: "A subscription option is already checked in the offer window. A default choice can lead someone to accept a service without actively choosing it.",
+      mechanismUrgencyTitle: "Time and stock pressure",
+      mechanismUrgencyText: "The countdown and low-stock message make it feel as if you must decide immediately, even in this demonstration shop.",
+      mechanismShamingTitle: "Shaming the refusal",
+      mechanismShamingText: "The decline button makes fun of the person who refuses the offer. This wording tries to make saying no feel uncomfortable.",
+      mechanismMovingButtonTitle: "Moving refusal button",
+      mechanismMovingButtonText: "The “Reject” button dodges the mouse pointer. This obstruction makes the choice harder, although the button remains usable with a keyboard.",
+      mechanismCancellationTitle: "Difficult cancellation",
+      mechanismCancellationText: "Turning off renewal requires several confirmations. Adding obstacles makes leaving a service harder than joining it.",
+      mechanismsTakeawayHeading: "Takeaway",
+      mechanismsTakeawayText: "These patterns are deliberately exaggerated here so they can be spotted and explained. In a real service, prices and choices should be clear, and refusal or cancellation should be simple.",
+      mechanismsVideoLink: "Watch the video about dark patterns",
+      mechanismsOtherLanguage: "Read this page in French",
       videoTitle: "Video: How Dark Patterns Trick You Online",
       videoSourceLabel: "Video source:",
       addToCart: "Add to cart",
@@ -285,14 +329,27 @@ const translations = {
   },
 };
 
-let currentLanguage = document.documentElement.lang === "en" ? "en" : "fr";
+const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+let currentLanguage =
+  document.documentElement.lang === "en" || requestedLanguage === "en"
+    ? "en"
+    : "fr";
 let subscriptionOfferMessageKey = "";
 const languageToggles = document.querySelectorAll(".language-toggle");
 
 function applyLanguage() {
   const translation = translations[currentLanguage];
   document.documentElement.lang = currentLanguage;
-  document.title = translation.pageTitle;
+  const pageTitleKey = document.body.dataset.pageTitleKey;
+  const pageTitle = pageTitleKey
+    ? translation.ui[pageTitleKey]
+    : translation.pageTitle;
+
+  if (typeof pageTitle !== "string") {
+    console.error("Missing page-title translation.", pageTitleKey);
+  } else {
+    document.title = pageTitle;
+  }
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const text = translation.ui[element.dataset.i18n];
@@ -339,6 +396,15 @@ function applyLanguage() {
     toggle.textContent = translation.ui.languageToggle;
     toggle.setAttribute("aria-label", translation.ui.languageToggleLabel);
   });
+
+  document
+    .querySelectorAll("[data-fr-href][data-en-href]")
+    .forEach((link) => {
+      link.setAttribute(
+        "href",
+        currentLanguage === "en" ? link.dataset.enHref : link.dataset.frHref
+      );
+    });
 
   if (renewalStatus) {
     renewalStatus.textContent = subscriptionRenewalEnabled

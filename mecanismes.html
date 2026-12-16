@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvre les procédés de dark patterns mis en scène dans la véritable boutique.">
+  <title>Les mécanismes des dark patterns</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page-title-key="mechanismsPageTitle">
+  <header>
+    <h1 data-i18n="siteTitle">La véritable boutique</h1>
+    <p>
+      <span data-i18n="manipulationsLabel">Manipulations subies :</span>
+      <output id="manipulation-count" aria-live="polite">0</output>
+    </p>
+    <nav data-i18n-aria-label="navigationLabel" aria-label="Navigation principale">
+      <a
+        href="index.html"
+        data-fr-href="index.html"
+        data-en-href="index.html?lang=en"
+        data-i18n="homeLink"
+      >Accueil</a>
+      <a
+        href="mecanismes.html"
+        data-fr-href="mecanismes.html"
+        data-en-href="mecanismes-en.html"
+        aria-current="page"
+        data-i18n="mechanismsLink"
+      >Les mécanismes</a>
+    </nav>
+    <button
+      class="language-toggle"
+      id="language-toggle"
+      type="button"
+      aria-label="Passer en anglais"
+    >EN</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="mechanisms-heading">
+      <h2 id="mechanisms-heading" data-i18n="mechanismsHeading">Comment cette boutique influence tes choix</h2>
+      <p data-i18n="mechanismsIntro">
+        Les exemples ci-dessous sont volontairement mis en scène dans cette boutique fictive. Les repérer aide à comprendre comment une interface peut compliquer un refus ou encourager un achat.
+      </p>
+    </section>
+
+    <section aria-labelledby="mechanisms-examples-heading">
+      <h2 id="mechanisms-examples-heading" data-i18n="mechanismsListHeading">Quelques procédés à repérer</h2>
+      <ol class="mechanism-list">
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismFeesTitle">Frais ajoutés tardivement</h3>
+            <p data-i18n="mechanismFeesText">
+              Le prix affiché ne révèle pas les frais supplémentaires éventuels, qui ne sont ajoutés qu'au moment du ticket. Le coût total devient visible trop tard.
+            </p>
+          </article>
+        </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismPreselectionTitle">Abonnement précoché</h3>
+            <p data-i18n="mechanismPreselectionText">
+              Une option d'abonnement est déjà cochée dans la fenêtre d'offre. Un choix par défaut peut amener à accepter un service sans l'avoir choisi activement.
+            </p>
+          </article>
+        </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismUrgencyTitle">Pression de temps et de stock</h3>
+            <p data-i18n="mechanismUrgencyText">
+              Le compte à rebours et le message de stock limité donnent l'impression qu'il faut décider immédiatement, même dans cette boutique de démonstration.
+            </p>
+          </article>
+        </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismShamingTitle">Refus culpabilisant</h3>
+            <p data-i18n="mechanismShamingText">
+              Le texte du bouton de refus se moque de la personne qui décline l'offre. Cette formulation cherche à rendre le refus inconfortable.
+            </p>
+          </article>
+        </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismMovingButtonTitle">Bouton de refus qui se déplace</h3>
+            <p data-i18n="mechanismMovingButtonText">
+              Le bouton « Refuser » esquive le pointeur de la souris. Cette obstruction rend le choix plus difficile, même si le bouton reste utilisable au clavier.
+            </p>
+          </article>
+        </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismCancellationTitle">Annulation compliquée</h3>
+            <p data-i18n="mechanismCancellationText">
+              Désactiver le renouvellement demande plusieurs confirmations. Multiplier les obstacles rend la sortie du service plus difficile que l'inscription.
+            </p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="mechanisms-takeaway-heading">
+      <h2 id="mechanisms-takeaway-heading" data-i18n="mechanismsTakeawayHeading">À retenir</h2>
+      <p class="mechanism-note" data-i18n="mechanismsTakeawayText">
+        Ces procédés sont volontairement exagérés ici pour être repérés et expliqués. Dans un vrai service, les prix et les choix devraient être clairs, et le refus ou l'annulation simples.
+      </p>
+      <p>
+        <a
+          href="index.html#video-title"
+          data-fr-href="index.html#video-title"
+          data-en-href="index.html?lang=en#video-title"
+          data-i18n="mechanismsVideoLink"
+        >Voir la vidéo sur les dark patterns</a>
+      </p>
+      <p>
+        <a
+          href="mecanismes-en.html"
+          data-fr-href="mecanismes-en.html"
+          data-en-href="mecanismes.html"
+          data-i18n="mechanismsOtherLanguage"
+        >Lire cette page en anglais</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerCredit">Dark patterns</p>
+  </footer>
+</body>
+</html>
