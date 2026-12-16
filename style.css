@@ -479,6 +479,27 @@ select {
   border-radius: 0.5rem;
 }
 
+.company-cases {
+  display: grid;
+  gap: 1rem;
+}
+
+.company-case {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 2px solid #43206b;
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 #d9c8ec;
+}
+
+.company-case h2 {
+  margin-top: 0;
+}
+
+.company-case__sources {
+  padding-left: 1.5rem;
+}
+
 main a {
   color: #43206b;
   text-underline-offset: 0.2em;

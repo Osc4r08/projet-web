@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Two documented cases involving dark-pattern proceedings against well-known companies.">
+  <title>Documented company dark-pattern cases</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page-title-key="companiesPageTitle">
+  <header>
+    <h1 data-i18n="siteTitle">The Real Shop</h1>
+    <p>
+      <span data-i18n="manipulationsLabel">Manipulations experienced:</span>
+      <output id="manipulation-count" aria-live="polite">0</output>
+    </p>
+    <nav data-i18n-aria-label="navigationLabel" aria-label="Main navigation">
+      <a
+        href="index.html?lang=en"
+        data-fr-href="index.html"
+        data-en-href="index.html?lang=en"
+        data-i18n="homeLink"
+      >Home</a>
+      <a
+        href="mecanismes-en.html"
+        data-fr-href="mecanismes.html"
+        data-en-href="mecanismes-en.html"
+        data-i18n="mechanismsLink"
+      >Patterns used</a>
+      <a
+        href="entreprises-en.html"
+        data-fr-href="entreprises.html"
+        data-en-href="entreprises-en.html"
+        aria-current="page"
+        data-i18n="companiesLink"
+      >Company cases</a>
+    </nav>
+    <button
+      class="language-toggle"
+      id="language-toggle"
+      type="button"
+      aria-label="Switch to French"
+    >FR</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="companies-heading">
+      <h2 id="companies-heading" data-i18n="companiesHeading">Public cases, not a ranking</h2>
+      <p data-i18n="companiesIntro">
+        Here are two well-known companies whose interfaces were the subject of proceedings by the U.S. Federal Trade Commission (FTC). The sources describe specific allegations and settlements; this does not mean every screen or product from these companies uses dark patterns.
+      </p>
+    </section>
+
+    <section
+      class="company-cases"
+      data-i18n-aria-label="companiesExamplesLabel"
+      aria-label="Documented examples"
+    >
+      <article class="company-case" aria-labelledby="amazon-case-title">
+        <h2 id="amazon-case-title" data-i18n="amazonCaseTitle">Amazon Prime</h2>
+        <p data-i18n="amazonCaseText">
+          In 2023, the FTC sued Amazon, alleging that Prime sign-up flows steered customers into subscriptions without sufficiently clear consent and made cancellation difficult. In September 2025, Amazon agreed to a $2.5 billion settlement: a $1 billion civil penalty and $1.5 billion in consumer refunds.
+        </p>
+        <ul class="company-case__sources">
+          <li>
+            <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/2123050-amazoncom-inc-rosca-ftc-v" data-i18n="amazonComplaintSource">
+              FTC: case about Prime enrollment and cancellation (English)
+            </a>
+          </li>
+          <li>
+            <a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon" data-i18n="amazonSettlementSource">
+              FTC: settlement announced September 25, 2025 (English)
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <article class="company-case" aria-labelledby="epic-case-title">
+        <h2 id="epic-case-title" data-i18n="epicCaseTitle">Epic Games — Fortnite</h2>
+        <p data-i18n="epicCaseText">
+          In December 2022, the FTC announced a settlement with Epic Games concerning Fortnite. It alleged that deceptive interfaces and button layouts led to unwanted purchases. The dark-patterns part provided $245 million in refunds to players; a separate part concerned children's privacy.
+        </p>
+        <ul class="company-case__sources">
+          <li>
+            <a href="https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations" data-i18n="epicSource">
+              FTC: Fortnite settlement and allegations (English)
+            </a>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="companies-note-heading">
+      <h2 id="companies-note-heading" data-i18n="companiesNoteHeading">How to read these examples</h2>
+      <p class="mechanism-note" data-i18n="companiesNoteText">
+        A complaint describes allegations; a settlement sets out terms accepted by the parties. These cases do not establish that all current practices of these companies are deceptive.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerCredit">Dark patterns</p>
+  </footer>
+</body>
+</html>

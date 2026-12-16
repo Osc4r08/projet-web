@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deux exemples documentés de procédures liées aux dark patterns chez de grandes entreprises.">
+  <title>Cas documentés d'entreprises et de dark patterns</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page-title-key="companiesPageTitle">
+  <header>
+    <h1 data-i18n="siteTitle">La véritable boutique</h1>
+    <p>
+      <span data-i18n="manipulationsLabel">Manipulations subies :</span>
+      <output id="manipulation-count" aria-live="polite">0</output>
+    </p>
+    <nav data-i18n-aria-label="navigationLabel" aria-label="Navigation principale">
+      <a
+        href="index.html"
+        data-fr-href="index.html"
+        data-en-href="index.html?lang=en"
+        data-i18n="homeLink"
+      >Accueil</a>
+      <a
+        href="mecanismes.html"
+        data-fr-href="mecanismes.html"
+        data-en-href="mecanismes-en.html"
+        data-i18n="mechanismsLink"
+      >Les mécanismes</a>
+      <a
+        href="entreprises.html"
+        data-fr-href="entreprises.html"
+        data-en-href="entreprises-en.html"
+        aria-current="page"
+        data-i18n="companiesLink"
+      >Cas d'entreprises</a>
+    </nav>
+    <button
+      class="language-toggle"
+      id="language-toggle"
+      type="button"
+      aria-label="Passer en anglais"
+    >EN</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="companies-heading">
+      <h2 id="companies-heading" data-i18n="companiesHeading">Des cas publics, pas un palmarès</h2>
+      <p data-i18n="companiesIntro">
+        Voici deux entreprises très connues dont des interfaces ont fait l'objet de procédures de la Federal Trade Commission (FTC). Les sources décrivent des accusations et des règlements précis; cela ne signifie pas que chaque écran ou produit de ces entreprises utilise des dark patterns.
+      </p>
+    </section>
+
+    <section
+      class="company-cases"
+      data-i18n-aria-label="companiesExamplesLabel"
+      aria-label="Exemples documentés"
+    >
+      <article class="company-case" aria-labelledby="amazon-case-title">
+        <h2 id="amazon-case-title" data-i18n="amazonCaseTitle">Amazon Prime</h2>
+        <p data-i18n="amazonCaseText">
+          La FTC a poursuivi Amazon en 2023, affirmant que des parcours d'inscription à Prime incitaient des clients à s'abonner sans consentement suffisamment clair et rendaient la résiliation difficile. En septembre 2025, Amazon a accepté un règlement de 2,5 milliards de dollars : 1 milliard d'amende civile et 1,5 milliard pour rembourser des consommateurs.
+        </p>
+        <ul class="company-case__sources">
+          <li>
+            <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/2123050-amazoncom-inc-rosca-ftc-v" data-i18n="amazonComplaintSource">
+              FTC : dossier sur l'inscription et la résiliation de Prime (anglais)
+            </a>
+          </li>
+          <li>
+            <a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon" data-i18n="amazonSettlementSource">
+              FTC : règlement annoncé le 25 septembre 2025 (anglais)
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <article class="company-case" aria-labelledby="epic-case-title">
+        <h2 id="epic-case-title" data-i18n="epicCaseTitle">Epic Games — Fortnite</h2>
+        <p data-i18n="epicCaseText">
+          En décembre 2022, la FTC a annoncé un règlement avec Epic Games au sujet de Fortnite. Elle alléguait que des interfaces et boutons trompeurs avaient entraîné des achats non souhaités. Le volet lié aux dark patterns prévoyait 245 millions de dollars de remboursements aux joueurs; un autre volet séparé portait sur la protection de la vie privée des enfants.
+        </p>
+        <ul class="company-case__sources">
+          <li>
+            <a href="https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations" data-i18n="epicSource">
+              FTC : règlement et accusations concernant Fortnite (anglais)
+            </a>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="companies-note-heading">
+      <h2 id="companies-note-heading" data-i18n="companiesNoteHeading">Comment lire ces exemples</h2>
+      <p class="mechanism-note" data-i18n="companiesNoteText">
+        Une plainte décrit des accusations; un règlement précise les conditions acceptées par les parties. Ces cas ne permettent pas de conclure que toutes les pratiques actuelles de ces entreprises sont trompeuses.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerCredit">Dark patterns</p>
+  </footer>
+</body>
+</html>
