@@ -1,5 +1,6 @@
 // Le script de tout le site, chargé par chaque page avec defer.
 
+// Textes du site en français et en anglais.
 const translations = {
   fr: {
     pageTitle: "La véritable boutique",
@@ -105,32 +106,42 @@ const translations = {
     },
     question: "Question",
     of: "sur",
-    cancellationQuestions: [
-      "Es-tu certain de vouloir désactiver le renouvellement automatique ?",
-      "Veux-tu vraiment arrêter le prochain renouvellement mensuel ?",
-      "Souhaites-tu continuer sans renouvellement automatique ?",
-      "Es-tu sûr de vouloir modifier cette option ?",
-      "Veux-tu confirmer l'arrêt du renouvellement ?",
-      "Souhaites-tu garder l'abonnement actif automatiquement ?",
-      "Dernière confirmation : désactiver le renouvellement ?",
-    ],
-    continueLabels: [
-      "Continuer sans renouvellement",
-      "Oui, arrêter le renouvellement",
-      "Confirmer la désactivation",
-      "Continuer l'annulation",
-      "Je veux désactiver",
-      "Poursuivre sans renouvellement",
-      "Désactiver maintenant",
-    ],
-    keepLabels: [
-      "Garder le renouvellement",
-      "Conserver l'abonnement",
-      "Garder le renouvellement actif",
-      "Continuer avec l'offre",
-      "Garder l'abonnement",
-      "Conserver le renouvellement",
-      "Annuler la désactivation",
+    cancellationSteps: [
+      {
+        question: "Es-tu certain de vouloir désactiver le renouvellement automatique ?",
+        continueButton: "Continuer sans renouvellement",
+        keepButton: "Garder le renouvellement",
+      },
+      {
+        question: "Veux-tu vraiment arrêter le prochain renouvellement mensuel ?",
+        continueButton: "Oui, arrêter le renouvellement",
+        keepButton: "Conserver l'abonnement",
+      },
+      {
+        question: "Souhaites-tu continuer sans renouvellement automatique ?",
+        continueButton: "Confirmer la désactivation",
+        keepButton: "Garder le renouvellement actif",
+      },
+      {
+        question: "Es-tu sûr de vouloir modifier cette option ?",
+        continueButton: "Continuer l'annulation",
+        keepButton: "Continuer avec l'offre",
+      },
+      {
+        question: "Veux-tu confirmer l'arrêt du renouvellement ?",
+        continueButton: "Je veux désactiver",
+        keepButton: "Garder l'abonnement",
+      },
+      {
+        question: "Souhaites-tu garder l'abonnement actif automatiquement ?",
+        continueButton: "Poursuivre sans renouvellement",
+        keepButton: "Conserver le renouvellement",
+      },
+      {
+        question: "Dernière confirmation : désactiver le renouvellement ?",
+        continueButton: "Désactiver maintenant",
+        keepButton: "Annuler la désactivation",
+      },
     ],
     products: {
       "product-happiness": {
@@ -291,32 +302,42 @@ const translations = {
     },
     question: "Question",
     of: "of",
-    cancellationQuestions: [
-      "Are you sure you want to turn off automatic renewal?",
-      "Do you really want to stop the next monthly renewal?",
-      "Would you like to continue without automatic renewal?",
-      "Are you sure you want to change this setting?",
-      "Do you confirm that you want to stop renewal?",
-      "Would you rather keep the subscription renewing automatically?",
-      "Last confirmation: turn off renewal?",
-    ],
-    continueLabels: [
-      "Continue without renewal",
-      "Yes, stop renewal",
-      "Confirm deactivation",
-      "Continue cancellation",
-      "I want to turn it off",
-      "Proceed without renewal",
-      "Turn off now",
-    ],
-    keepLabels: [
-      "Keep renewal",
-      "Keep the subscription",
-      "Keep automatic renewal on",
-      "Continue with the offer",
-      "Keep subscription",
-      "Keep renewal enabled",
-      "Cancel deactivation",
+    cancellationSteps: [
+      {
+        question: "Are you sure you want to turn off automatic renewal?",
+        continueButton: "Continue without renewal",
+        keepButton: "Keep renewal",
+      },
+      {
+        question: "Do you really want to stop the next monthly renewal?",
+        continueButton: "Yes, stop renewal",
+        keepButton: "Keep the subscription",
+      },
+      {
+        question: "Would you like to continue without automatic renewal?",
+        continueButton: "Confirm deactivation",
+        keepButton: "Keep automatic renewal on",
+      },
+      {
+        question: "Are you sure you want to change this setting?",
+        continueButton: "Continue cancellation",
+        keepButton: "Continue with the offer",
+      },
+      {
+        question: "Do you confirm that you want to stop renewal?",
+        continueButton: "I want to turn it off",
+        keepButton: "Keep subscription",
+      },
+      {
+        question: "Would you rather keep the subscription renewing automatically?",
+        continueButton: "Proceed without renewal",
+        keepButton: "Keep renewal enabled",
+      },
+      {
+        question: "Last confirmation: turn off renewal?",
+        continueButton: "Turn off now",
+        keepButton: "Cancel deactivation",
+      },
     ],
     products: {
       "product-happiness": {
@@ -375,14 +396,15 @@ const translations = {
   },
 };
 
-const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-let currentLanguage =
-  document.documentElement.lang === "en" || requestedLanguage === "en"
-    ? "en"
-    : "fr";
+// La langue de départ vient de l'attribut lang de la page HTML.
+let currentLanguage = "fr";
+if (document.documentElement.lang === "en") {
+  currentLanguage = "en";
+}
 let subscriptionOfferMessageKey = "";
 const languageToggles = document.querySelectorAll(".language-toggle");
 
+// Remplace les textes et les liens par ceux de la langue choisie.
 function applyLanguage() {
   const translation = translations[currentLanguage];
   document.documentElement.lang = currentLanguage;
@@ -476,6 +498,7 @@ function applyLanguage() {
   document.dispatchEvent(new Event("languagechange"));
 }
 
+// La fenêtre de cookies et son bouton de refus qui se déplace.
 const cookiePopup = document.querySelector("#cookie-popup");
 const acceptCookiesButton = document.querySelector("#accept-cookies");
 const rejectCookiesButton = document.querySelector("#reject-cookies");
@@ -485,13 +508,7 @@ let subscriptionRenewalEnabled = true;
 const subscriptionOfferPopup = document.querySelector("#subscription-offer-popup");
 const closeSubscriptionOfferButton = document.querySelector("#close-subscription-offer");
 
-if (
-  cookiePopup &&
-  acceptCookiesButton &&
-  rejectCookiesButton &&
-  manipulationCounter &&
-  cookieActions
-) {
+if (cookiePopup) {
   const closeCookiePopup = () => {
     cookiePopup.hidden = true;
 
@@ -530,6 +547,7 @@ if (
   });
 }
 
+// Le filtre masque les produits qui ne correspondent pas à la catégorie.
 const categoryFilter = document.querySelector("#category-filter");
 const productCards = document.querySelectorAll(".product-card");
 
@@ -544,6 +562,7 @@ if (categoryFilter) {
   });
 }
 
+// Le panier existe seulement sur la page de la boutique.
 const addToCartButtons = document.querySelectorAll(".add-to-cart");
 const cartCount = document.querySelector("#cart-count");
 const cartEmptyMessage = document.querySelector("#cart-empty");
@@ -557,20 +576,7 @@ const receiptSubtotal = document.querySelector("#receipt-subtotal");
 const receiptTotal = document.querySelector("#receipt-total");
 const returnToShopButton = document.querySelector("#return-to-shop");
 
-if (
-  cartCount &&
-  cartEmptyMessage &&
-  cartItemsList &&
-  cartSubtotal &&
-  manipulationCounter &&
-  clearCartButton &&
-  checkoutButton &&
-  checkoutSummary &&
-  receiptItemsList &&
-  receiptSubtotal &&
-  receiptTotal &&
-  returnToShopButton
-) {
+if (cartCount) {
   const cart = [];
   const surpriseFeeProbability = 0.5;
   let receiptSurpriseFees = [];
@@ -595,14 +601,18 @@ if (
       }
 
       const listItem = document.createElement("li");
-      const billingPeriod = item.isSubscription
-        ? ` ${translations[currentLanguage].subscriptionPeriod}`
-        : "";
-      const renewalLabel = item.isSubscription
-        ? item.renewalEnabled
-          ? ` — ${translations[currentLanguage].renewalAutomatic}`
-          : ` — ${translations[currentLanguage].renewalOff}`
-        : "";
+      let billingPeriod = "";
+      let renewalLabel = "";
+
+      if (item.isSubscription) {
+        billingPeriod = ` ${translations[currentLanguage].subscriptionPeriod}`;
+        if (item.renewalEnabled) {
+          renewalLabel = ` — ${translations[currentLanguage].renewalAutomatic}`;
+        } else {
+          renewalLabel = ` — ${translations[currentLanguage].renewalOff}`;
+        }
+      }
+
       listItem.textContent = `${productTranslation.name} — ${formatPrice(item.priceCents)}${billingPeriod}${renewalLabel}`;
       list.append(listItem);
     });
@@ -633,9 +643,13 @@ if (
     fillItemList(cartItemsList, cart);
     cartCount.value = String(cart.length);
     cartEmptyMessage.hidden = cart.length > 0;
-    cartSubtotal.value = formatPrice(
-      cart.reduce((total, item) => total + item.priceCents, 0)
-    );
+
+    let subtotalCents = 0;
+    cart.forEach((item) => {
+      subtotalCents += item.priceCents;
+    });
+
+    cartSubtotal.value = formatPrice(subtotalCents);
     clearCartButton.disabled = cart.length === 0;
     checkoutButton.disabled = cart.length === 0;
   }
@@ -643,21 +657,32 @@ if (
   addToCartButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const product = button.closest(".product-card");
-      const productTranslation = product
-        ? translations[currentLanguage].products[product.id]
-        : undefined;
-      const productName = productTranslation?.name;
-      const priceCents = Number(product?.dataset.priceCents);
-      const surpriseFeeName = productTranslation?.surpriseFeeName;
-      const surpriseFeeCents = Number(product?.dataset.surpriseFeeCents);
-      const productId = product?.id;
+      if (!product) {
+        console.error("Impossible de trouver le produit.", button);
+        return;
+      }
+
+      const productId = product.id;
+      const productTranslation = translations[currentLanguage].products[productId];
+      if (!productTranslation) {
+        console.error("Traduction du produit manquante.", productId);
+        return;
+      }
 
       if (
-        !productId ||
-        !productName ||
+        typeof productTranslation.name !== "string" ||
+        typeof productTranslation.surpriseFeeName !== "string"
+      ) {
+        console.error("Texte du produit manquant.", productId);
+        return;
+      }
+
+      const priceCents = Number(product.dataset.priceCents);
+      const surpriseFeeCents = Number(product.dataset.surpriseFeeCents);
+
+      if (
         !Number.isSafeInteger(priceCents) ||
         priceCents < 0 ||
-        !surpriseFeeName ||
         !Number.isSafeInteger(surpriseFeeCents) ||
         surpriseFeeCents < 0
       ) {
@@ -668,8 +693,10 @@ if (
       cart.push({
         productId,
         priceCents,
-        isSubscription: Boolean(product.dataset.period),
-        renewalEnabled: Boolean(product.dataset.period) && subscriptionRenewalEnabled,
+        isSubscription: product.dataset.category === "subscriptions",
+        renewalEnabled:
+          product.dataset.category === "subscriptions" &&
+          subscriptionRenewalEnabled,
         surpriseFeeCents,
       });
       checkoutSummary.hidden = true;
@@ -684,19 +711,19 @@ if (
   });
 
   checkoutButton.addEventListener("click", () => {
-    const subtotalCents = cart.reduce(
-      (total, item) => total + item.priceCents,
-      0
-    );
+    let subtotalCents = 0;
+    let surpriseFeeTotalCents = 0;
+    const surpriseFees = [];
 
     // Chaque article a une chance sur deux de recevoir son frais surprise.
-    const surpriseFees = cart.filter(
-      () => Math.random() < surpriseFeeProbability
-    );
-    const surpriseFeeTotalCents = surpriseFees.reduce(
-      (total, item) => total + item.surpriseFeeCents,
-      0
-    );
+    cart.forEach((item) => {
+      subtotalCents += item.priceCents;
+
+      if (Math.random() < surpriseFeeProbability) {
+        surpriseFees.push(item);
+        surpriseFeeTotalCents += item.surpriseFeeCents;
+      }
+    });
 
     receiptSurpriseFees = surpriseFees;
     receiptSubtotalCents = subtotalCents;
@@ -724,6 +751,7 @@ if (
   updateCart();
 }
 
+// La fenêtre d'abonnement avec plusieurs étapes pour annuler le renouvellement.
 const offerCountdown = document.querySelector("#offer-countdown");
 const subscriptionOfferOptions = document.querySelector("#subscription-offer-options");
 const addSubscriptionOfferButton = document.querySelector("#add-subscription-offer");
@@ -758,34 +786,18 @@ if (offerCountdown) {
   }, 1000);
 }
 
-if (
-  subscriptionOfferPopup &&
-  subscriptionOfferOptions &&
-  addSubscriptionOfferButton &&
-  subscriptionOfferActions &&
-  declineSubscriptionOfferButton &&
-  subscriptionOfferMessage &&
-  subscriptionRenewalSettings &&
-  renewalStatus &&
-  beginRenewalCancellationButton &&
-  renewalCancellation &&
-  renewalCancellationStep &&
-  renewalCancellationQuestion &&
-  renewalCancellationActions &&
-  continueRenewalCancellationButton &&
-  keepRenewalButton
-) {
+if (subscriptionOfferPopup) {
   let cancellationStep = 0;
 
   const renderCancellationStep = () => {
     const translation = translations[currentLanguage];
+    const steps = translation.cancellationSteps;
+    const step = steps[cancellationStep];
     renewalCancellationStep.textContent =
-      `${translation.question} ${cancellationStep + 1} ${translation.of} ${translation.cancellationQuestions.length}`;
-    renewalCancellationQuestion.textContent =
-      translation.cancellationQuestions[cancellationStep];
-    continueRenewalCancellationButton.textContent =
-      translation.continueLabels[cancellationStep];
-    keepRenewalButton.textContent = translation.keepLabels[cancellationStep];
+      `${translation.question} ${cancellationStep + 1} ${translation.of} ${steps.length}`;
+    renewalCancellationQuestion.textContent = step.question;
+    continueRenewalCancellationButton.textContent = step.continueButton;
+    keepRenewalButton.textContent = step.keepButton;
 
     const continueButtonFirst = Math.random() < 0.5;
     const continueButtonPrimary = Math.random() < 0.5;
@@ -797,11 +809,17 @@ if (
       "secondary-button",
       continueButtonPrimary
     );
-    renewalCancellationActions.replaceChildren(
-      ...(continueButtonFirst
-        ? [continueRenewalCancellationButton, keepRenewalButton]
-        : [keepRenewalButton, continueRenewalCancellationButton])
-    );
+    if (continueButtonFirst) {
+      renewalCancellationActions.replaceChildren(
+        continueRenewalCancellationButton,
+        keepRenewalButton
+      );
+    } else {
+      renewalCancellationActions.replaceChildren(
+        keepRenewalButton,
+        continueRenewalCancellationButton
+      );
+    }
   };
 
   document.addEventListener("languagechange", () => {
@@ -824,10 +842,7 @@ if (
       manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
     }
 
-    if (
-      cancellationStep <
-      translations[currentLanguage].cancellationQuestions.length - 1
-    ) {
+    if (cancellationStep < translations[currentLanguage].cancellationSteps.length - 1) {
       cancellationStep += 1;
       renderCancellationStep();
       return;
@@ -850,9 +865,8 @@ if (
   });
 
   addSubscriptionOfferButton.addEventListener("click", () => {
-    const selectedSubscriptions = Array.from(
-      subscriptionOfferOptions.querySelectorAll("input:checked")
-    );
+    const selectedSubscriptions =
+      subscriptionOfferOptions.querySelectorAll("input:checked");
 
     if (selectedSubscriptions.length === 0) {
       subscriptionOfferMessageKey = "selectSubscription";
@@ -862,13 +876,21 @@ if (
       return;
     }
 
-    const productButtons = selectedSubscriptions.map((subscription) =>
-      document.querySelector(`#product-${subscription.value} .add-to-cart`)
-    );
+    const productButtons = [];
+    for (let i = 0; i < selectedSubscriptions.length; i += 1) {
+      const subscription = selectedSubscriptions[i];
+      const productButton = document.querySelector(
+        `#product-${subscription.value} .add-to-cart`
+      );
 
-    if (productButtons.some((button) => !(button instanceof HTMLButtonElement))) {
-      console.error("Impossible d'ajouter un abonnement sélectionné au panier.");
-      return;
+      if (!(productButton instanceof HTMLButtonElement)) {
+        console.error(
+          "Impossible d'ajouter un abonnement sélectionné au panier."
+        );
+        return;
+      }
+
+      productButtons.push(productButton);
     }
 
     subscriptionOfferMessageKey = "";
@@ -884,11 +906,12 @@ if (
     }
   });
 
-  closeSubscriptionOfferButton?.addEventListener("click", () => {
+  closeSubscriptionOfferButton.addEventListener("click", () => {
     subscriptionOfferPopup.close();
   });
 }
 
+// Chaque bouton de langue bascule entre le français et l'anglais.
 languageToggles.forEach((toggle) => {
   toggle.addEventListener("click", () => {
     currentLanguage = currentLanguage === "fr" ? "en" : "fr";
