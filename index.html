@@ -312,7 +312,7 @@
     aria-labelledby="surprise-video-title"
   >
     <div class="surprise-video-popup__header">
-      <h2 id="surprise-video-title" data-i18n="rickrollVideoTitle">
+      <h2 id="surprise-video-title" data-i18n="surpriseVideoTitle">
         Rick Astley — Never Gonna Give You Up
       </h2>
       <button
@@ -323,22 +323,17 @@
         data-i18n-aria-label="closeVideoPopup"
       >×</button>
     </div>
-    <div class="video-embed">
-      <iframe
-        id="dark-pattern-video"
-        title="Rick Astley — Never Gonna Give You Up"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen
-      ></iframe>
-    </div>
+    <div class="video-embed" id="surprise-video-player" hidden></div>
+    <p id="surprise-video-local" data-i18n="surpriseVideoLocal" hidden>Pour tester la lecture intégrée en local, ouvre le site avec Go Live dans VS Code.</p>
+    <p id="surprise-video-error" data-i18n="surpriseVideoError" role="status" hidden>Le lecteur intégré ne peut pas lire ce clip. Le lien ci-dessous ouvre le Rickroll sur YouTube.</p>
     <p class="video-source">
       <a
+        id="surprise-video-link"
         href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
         target="_blank"
         rel="noopener noreferrer"
-        data-i18n="rickrollVideoLink"
-      >Rick Astley — Never Gonna Give You Up</a>
+        data-i18n="surpriseVideoLink"
+      >Regarder sur YouTube</a>
     </p>
   </dialog>
 

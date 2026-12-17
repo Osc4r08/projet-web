@@ -72,9 +72,11 @@ const translations = {
       companiesNoteHeading: "Comment lire ces exemples",
       companiesNoteText: "Une plainte décrit des accusations; un règlement précise les conditions acceptées par les parties. Ces cas ne permettent pas de conclure que toutes les pratiques actuelles de ces entreprises sont trompeuses.",
       videoSectionLabel: "Vidéo surprise",
-      rickrollVideoTitle: "Rick Astley — Never Gonna Give You Up",
+      surpriseVideoTitle: "Rick Astley — Never Gonna Give You Up",
       closeVideoPopup: "Fermer la vidéo",
-      rickrollVideoLink: "Rick Astley — Never Gonna Give You Up",
+      surpriseVideoLink: "Regarder sur YouTube",
+      surpriseVideoLocal: "Pour tester la lecture intégrée en local, ouvre le site avec Go Live dans VS Code.",
+      surpriseVideoError: "Le lecteur intégré ne peut pas lire ce clip. Le lien ci-dessous ouvre le Rickroll sur YouTube.",
       fallbackNotificationTitle: "Offre spéciale : -99 % !",
       fallbackNotificationBody: "Clique sur la notification pour découvrir ton rabais exclusif.",
       notificationAppName: "La véritable boutique",
@@ -277,9 +279,11 @@ const translations = {
       companiesNoteHeading: "How to read these examples",
       companiesNoteText: "A complaint describes allegations; a settlement sets out terms accepted by the parties. These cases do not establish that all current practices of these companies are deceptive.",
       videoSectionLabel: "Surprise video",
-      rickrollVideoTitle: "Rick Astley — Never Gonna Give You Up",
+      surpriseVideoTitle: "Rick Astley — Never Gonna Give You Up",
       closeVideoPopup: "Close video",
-      rickrollVideoLink: "Rick Astley — Never Gonna Give You Up",
+      surpriseVideoLink: "Watch on YouTube",
+      surpriseVideoLocal: "To test the embedded player locally, open the site with Go Live in VS Code.",
+      surpriseVideoError: "The embedded player cannot play this clip. The link below opens the Rickroll on YouTube.",
       fallbackNotificationTitle: "Special offer: 99% off!",
       fallbackNotificationBody: "Click the notification to reveal your exclusive discount.",
       notificationAppName: "The Real Shop",
@@ -815,14 +819,6 @@ function startOfferCountdown() {
 if (subscriptionOfferPopup) {
   let cancellationStep = 0;
 
-  subscriptionOfferPopup.addEventListener("close", () => {
-    if (window.location.hash === "#video-title") {
-      document.querySelector("#play-surprise-video").focus();
-    } else {
-      categoryFilter.focus({ preventScroll: true });
-    }
-  });
-
   const renderCancellationStep = () => {
     const translation = translations[currentLanguage];
     const steps = translation.cancellationSteps;
@@ -958,24 +954,101 @@ if (popupLanguageToggle) {
 }
 
 const playSurpriseVideoButton = document.querySelector("#play-surprise-video");
-const surpriseVideo = document.querySelector("#dark-pattern-video");
+const discountNotification = document.querySelector(".discount-notification");
+const surpriseVideoLink = document.querySelector("#surprise-video-link");
+const videoEmbed = document.querySelector("#surprise-video-player");
+const videoLocalNote = document.querySelector("#surprise-video-local");
+const videoError = document.querySelector("#surprise-video-error");
 const surpriseVideoPopup = document.querySelector("#surprise-video-popup");
 const closeSurpriseVideoButton = document.querySelector("#close-surprise-video");
 
 if (playSurpriseVideoButton) {
+  let youtubeApi;
+  let videoPlayer;
+
+  function loadYoutubeApi() {
+    if (!youtubeApi) {
+      youtubeApi = new Promise((resolve, reject) => {
+        window.onYouTubeIframeAPIReady = resolve;
+        const apiScript = document.createElement("script");
+        apiScript.src = "https://www.youtube.com/iframe_api";
+        apiScript.addEventListener("error", reject, { once: true });
+        document.head.append(apiScript);
+      }).catch((error) => {
+        youtubeApi = undefined;
+        throw error;
+      });
+    }
+    return youtubeApi;
+  }
+
+  function showVideoError() {
+    videoEmbed.hidden = true;
+    videoError.hidden = false;
+  }
+
+  function showDiscountNotification() {
+    discountNotification.classList.add("discount-notification--floating");
+    playSurpriseVideoButton.focus({ preventScroll: true });
+  }
+
   playSurpriseVideoButton.disabled = false;
+  subscriptionOfferPopup.addEventListener("close", showDiscountNotification);
+  cookiePopup.addEventListener("close", () => {
+    if (!subscriptionOfferPopup.open) {
+      showDiscountNotification();
+    }
+  });
+
   playSurpriseVideoButton.addEventListener("click", () => {
     manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
-    surpriseVideo.src =
-      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1";
     surpriseVideoPopup.showModal();
+    videoError.hidden = true;
+    videoLocalNote.hidden = window.location.protocol !== "file:";
+    if (!videoLocalNote.hidden) {
+      return;
+    }
+
+    const clipId = new URL(surpriseVideoLink.href).searchParams.get("v");
+    const embedUrl = new URL(`https://www.youtube.com/embed/${clipId}`);
+    embedUrl.search = new URLSearchParams({
+      autoplay: "1",
+      playsinline: "1",
+      enablejsapi: "1",
+      origin: window.location.origin,
+    });
+
+    const frame = document.createElement("iframe");
+    frame.title = translations[currentLanguage].ui.surpriseVideoTitle;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = embedUrl.href;
+    videoEmbed.replaceChildren(frame);
+    videoEmbed.hidden = false;
+
+    loadYoutubeApi().then(() => {
+      if (!frame.isConnected || !surpriseVideoPopup.open) {
+        return;
+      }
+      videoPlayer = new window.YT.Player(frame, {
+        events: { onError: showVideoError },
+      });
+    }).catch(() => {
+      // Le lien direct reste accessible si le script YouTube est bloqué.
+    });
   });
 
   closeSurpriseVideoButton.addEventListener("click", () => {
     surpriseVideoPopup.close();
   });
   surpriseVideoPopup.addEventListener("close", () => {
-    surpriseVideo.removeAttribute("src");
+    videoPlayer?.destroy();
+    videoPlayer = undefined;
+    videoEmbed.replaceChildren();
+    videoEmbed.hidden = true;
+    discountNotification.classList.remove("discount-notification--floating");
+    playSurpriseVideoButton.focus();
   });
 }
 
