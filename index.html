@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Une boutique fictive pour comprendre comment les dark patterns influencent tes choix en ligne.">
   <title>La véritable boutique</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -17,6 +18,7 @@
     <nav data-i18n-aria-label="navigationLabel" aria-label="Navigation principale">
       <a
         href="index.html"
+        aria-current="page"
         data-fr-href="index.html"
         data-en-href="index-en.html"
         data-i18n="homeLink"
@@ -34,17 +36,22 @@
         data-i18n="companiesLink"
       >Cas d'entreprises</a>
     </nav>
-    <button
+    <a
       class="language-toggle"
-      id="language-toggle"
-      type="button"
-      aria-label="Switch to English"
-    >EN</button>
+      href="index-en.html"
+      data-fr-href="index-en.html"
+      data-en-href="index.html"
+      hreflang="en"
+      data-i18n="languageToggle"
+      data-i18n-aria-label="languageToggleLabel"
+      aria-label="Passer en anglais"
+    >EN</a>
   </header>
 
   <main>
     <section aria-labelledby="welcome-title">
       <h2 id="welcome-title" data-i18n="welcomeTitle">Tu as l'argent, nous on s'occupe du reste</h2>
+      <p data-i18n="welcomeDescription">Explore cette boutique fictive pour apprendre à repérer les pièges des achats en ligne. Tu peux tester le panier sans effectuer de paiement.</p>
     </section>
 
     <section class="filters-section" aria-labelledby="filters-title">
@@ -240,7 +247,7 @@
     </section>
 
     <section class="cart-section" aria-labelledby="cart-title">
-      <h2 id="cart-title">
+      <h2 id="cart-title" tabindex="-1">
         <span data-i18n="cartTitleBefore">Ton panier (</span><output id="cart-count">0</output><span data-i18n="cartTitleAfter">)</span>
       </h2>
       <p id="cart-empty" data-i18n="cartEmpty">Il est vide. Pour l'instant, tu ne dois rien à personne.</p>
@@ -263,7 +270,7 @@
       aria-live="polite"
       hidden
     >
-      <h2 id="checkout-title" data-i18n="checkoutTitle">Le ticket qui arrive un peu tard</h2>
+      <h2 id="checkout-title" tabindex="-1" data-i18n="checkoutTitle">Le ticket qui arrive un peu tard</h2>
       <ul id="receipt-items"></ul>
       <p><span data-i18n="subtotalLabel">Sous-total :</span> <output id="receipt-subtotal">0,00 CHF</output></p>
       <p><span data-i18n="totalLabel">Total :</span> <output id="receipt-total">0,00 CHF</output></p>
@@ -273,26 +280,67 @@
       </button>
     </section>
 
-    <section class="video-section" aria-labelledby="video-title">
-      <h2 id="video-title" data-i18n="videoTitle">Vidéo : How Dark Patterns Trick You Online</h2>
-      <div class="video-embed">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/kxkrdLI6e6M"
-          title="How Dark Patterns Trick You Online"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="encrypted-media; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+    <section
+      class="video-section"
+      id="video-title"
+      data-i18n-aria-label="videoSectionLabel"
+      aria-label="Vidéo surprise"
+    >
+      <div class="discount-notification">
+        <button class="discount-notification__button" id="play-surprise-video" type="button" aria-haspopup="dialog" disabled>
+          <span class="discount-notification__icon" aria-hidden="true">🛍️</span>
+          <span class="discount-notification__content">
+            <span class="discount-notification__header">
+              <span data-i18n="notificationAppName">La véritable boutique</span>
+              <span data-i18n="notificationJustNow">à l'instant</span>
+            </span>
+            <strong id="discount-notification-title" data-i18n="fallbackNotificationTitle">
+              Offre spéciale : -99 % !
+            </strong>
+            <span class="discount-notification__body" data-i18n="fallbackNotificationBody">
+              Clique sur la notification pour découvrir ton rabais exclusif.
+            </span>
+          </span>
+        </button>
       </div>
-      <p class="video-source">
-        <span data-i18n="videoSourceLabel">Source vidéo :</span>
-        <a href="https://www.youtube.com/watch?v=kxkrdLI6e6M">
-          How Dark Patterns Trick You Online — Nerdwriter1
-        </a>
-      </p>
     </section>
   </main>
+
+  <dialog
+    class="surprise-video-popup"
+    id="surprise-video-popup"
+    aria-labelledby="surprise-video-title"
+  >
+    <div class="surprise-video-popup__header">
+      <h2 id="surprise-video-title" data-i18n="rickrollVideoTitle">
+        Rick Astley — Never Gonna Give You Up
+      </h2>
+      <button
+        class="subscription-popup__close"
+        id="close-surprise-video"
+        type="button"
+        aria-label="Fermer la vidéo"
+        data-i18n-aria-label="closeVideoPopup"
+      >×</button>
+    </div>
+    <div class="video-embed">
+      <iframe
+        id="dark-pattern-video"
+        title="Rick Astley — Never Gonna Give You Up"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <p class="video-source">
+      <a
+        href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="rickrollVideoLink"
+      >Rick Astley — Never Gonna Give You Up</a>
+    </p>
+  </dialog>
 
   <dialog
     class="subscription-popup"
@@ -317,7 +365,7 @@
     <h2 id="special-offer-title" data-i18n="chooseSubscriptions">Choisis tes abonnements</h2>
     <p class="subscription-popup__countdown">
       <span data-i18n="offerExpiresBefore">Cette offre expire dans</span>
-      <output id="offer-countdown">02:00</output><span data-i18n="offerExpiresAfter">.</span>
+      <span id="offer-countdown">02:00</span><span data-i18n="offerExpiresAfter">.</span>
     </p>
     <fieldset class="special-offer__options" id="subscription-offer-options">
       <legend data-i18n="chooseSubscriptions">Choisis tes abonnements</legend>
@@ -344,7 +392,7 @@
     >
       <h3 id="renewal-cancellation-title" data-i18n="cancelRenewalTitle">Désactiver le renouvellement</h3>
       <p id="renewal-cancellation-step" aria-live="polite"></p>
-      <p id="renewal-cancellation-question" aria-live="polite"></p>
+      <p id="renewal-cancellation-question" tabindex="-1"></p>
       <div class="renewal-cancellation__actions" id="renewal-cancellation-actions">
         <button class="action-button" id="continue-renewal-cancellation" type="button" data-i18n="continueWithoutRenewal">
           Continuer sans renouvellement
@@ -363,17 +411,17 @@
     </div>
   </dialog>
 
-  <aside class="cookie-popup" id="cookie-popup" aria-labelledby="cookie-title">
+  <dialog class="cookie-popup" id="cookie-popup" aria-labelledby="cookie-title">
     <h2 id="cookie-title" data-i18n="cookieTitle">Un petit mot sur les cookies</h2>
     <p data-i18n="cookieDescription">Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.</p>
     <div class="cookie-popup__actions">
       <button id="accept-cookies" type="button" data-i18n="acceptCookies">Accepter</button>
       <button id="reject-cookies" type="button" data-i18n="rejectCookies">Refuser</button>
     </div>
-  </aside>
+  </dialog>
 
   <footer>
-    <p data-i18n="footerCredit">Démo pédagogique : boutique fictive</p>
+    <p data-i18n="footerCredit">Démo pédagogique · Boutique fictive</p>
   </footer>
 </body>
 </html>

@@ -36,12 +36,16 @@
         data-i18n="companiesLink"
       >Cas d'entreprises</a>
     </nav>
-    <button
+    <a
       class="language-toggle"
-      id="language-toggle"
-      type="button"
+      href="mecanismes-en.html"
+      data-fr-href="mecanismes-en.html"
+      data-en-href="mecanismes.html"
+      hreflang="en"
+      data-i18n="languageToggle"
+      data-i18n-aria-label="languageToggleLabel"
       aria-label="Passer en anglais"
-    >EN</button>
+    >EN</a>
   </header>
 
   <main>
@@ -103,6 +107,14 @@
             </p>
           </article>
         </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismDiscountTitle">Fausse notification de rabais</h3>
+            <p data-i18n="mechanismDiscountText">
+              La notification promet une réduction de 99 % et ouvre une vidéo. Ce détournement attire ton clic en te faisant attendre un autre résultat.
+            </p>
+          </article>
+        </li>
       </ol>
     </section>
 
@@ -117,21 +129,16 @@
           data-fr-href="index.html#video-title"
           data-en-href="index-en.html#video-title"
           data-i18n="mechanismsVideoLink"
-        >Voir la vidéo sur les dark patterns</a>
+        >Tester la fausse notification de rabais</a>
       </p>
       <p>
-        <a
-          href="mecanismes-en.html"
-          data-fr-href="mecanismes-en.html"
-          data-en-href="mecanismes.html"
-          data-i18n="mechanismsOtherLanguage"
-        >Lire cette page en anglais</a>
+        <a href="https://www.ftc.gov/reports/bringing-dark-patterns-light" data-i18n="mechanismsSource">FTC — Rapport Bringing Dark Patterns to Light (en anglais)</a>
       </p>
     </section>
   </main>
 
   <footer>
-    <p data-i18n="footerCredit">Dark patterns</p>
+    <p data-i18n="footerCredit">Démo pédagogique · Boutique fictive</p>
   </footer>
 </body>
 </html>

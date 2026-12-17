@@ -36,12 +36,16 @@
         data-i18n="companiesLink"
       >Company cases</a>
     </nav>
-    <button
+    <a
       class="language-toggle"
-      id="language-toggle"
-      type="button"
+      href="mecanismes.html"
+      data-fr-href="mecanismes-en.html"
+      data-en-href="mecanismes.html"
+      hreflang="fr"
+      data-i18n="languageToggle"
+      data-i18n-aria-label="languageToggleLabel"
       aria-label="Switch to French"
-    >FR</button>
+    >FR</a>
   </header>
 
   <main>
@@ -103,6 +107,14 @@
             </p>
           </article>
         </li>
+        <li>
+          <article class="mechanism-card">
+            <h3 data-i18n="mechanismDiscountTitle">Fake discount notification</h3>
+            <p data-i18n="mechanismDiscountText">
+              The notification promises 99% off and opens a video. It attracts your click by making you expect a different result.
+            </p>
+          </article>
+        </li>
       </ol>
     </section>
 
@@ -117,21 +129,16 @@
           data-fr-href="index.html#video-title"
           data-en-href="index-en.html#video-title"
           data-i18n="mechanismsVideoLink"
-        >Watch the video about dark patterns</a>
+        >Try the fake discount notification</a>
       </p>
       <p>
-        <a
-          href="mecanismes.html"
-          data-fr-href="mecanismes-en.html"
-          data-en-href="mecanismes.html"
-          data-i18n="mechanismsOtherLanguage"
-        >Read this page in French</a>
+        <a href="https://www.ftc.gov/reports/bringing-dark-patterns-light" data-i18n="mechanismsSource">FTC — Bringing Dark Patterns to Light report</a>
       </p>
     </section>
   </main>
 
   <footer>
-    <p data-i18n="footerCredit">Dark patterns</p>
+    <p data-i18n="footerCredit">Educational demo: fictional shop</p>
   </footer>
 </body>
 </html>

@@ -17,6 +17,7 @@ const translations = {
       languageToggle: "EN",
       languageToggleLabel: "Passer en anglais",
       welcomeTitle: "Tu as l'argent, nous on s'occupe du reste",
+      welcomeDescription: "Explore cette boutique fictive pour apprendre à repérer les pièges des achats en ligne. Tu peux tester le panier sans effectuer de paiement.",
       filtersTitle: "Filtres",
       imageSourceCredit: "Illustrations originales créées en SVG pour ce projet.",
       happinessImageAlt: "Illustration jaune d'un soleil souriant, symbole de l'abonnement au bonheur.",
@@ -53,8 +54,10 @@ const translations = {
       mechanismCancellationText: "Désactiver le renouvellement demande plusieurs confirmations. Multiplier les obstacles rend la sortie du service plus difficile que l'inscription.",
       mechanismsTakeawayHeading: "À retenir",
       mechanismsTakeawayText: "Ces procédés sont volontairement exagérés ici pour être repérés et expliqués. Dans un vrai service, les prix et les choix devraient être clairs, et le refus ou l'annulation simples.",
-      mechanismsVideoLink: "Voir la vidéo sur les dark patterns",
-      mechanismsOtherLanguage: "Lire cette page en anglais",
+      mechanismDiscountTitle: "Fausse notification de rabais",
+      mechanismDiscountText: "La notification promet une réduction de 99 % et ouvre une vidéo. Ce détournement attire ton clic en te faisant attendre un autre résultat.",
+      mechanismsVideoLink: "Tester la fausse notification de rabais",
+      mechanismsSource: "FTC — Rapport Bringing Dark Patterns to Light (en anglais)",
       companiesPageTitle: "Cas documentés d'entreprises et de dark patterns",
       companiesHeading: "Des cas publics, pas un palmarès",
       companiesIntro: "Voici deux entreprises très connues dont des interfaces ont fait l'objet de procédures de la Federal Trade Commission (FTC). Les sources décrivent des accusations et des règlements précis; cela ne signifie pas que chaque écran ou produit de ces entreprises utilise des dark patterns.",
@@ -68,8 +71,14 @@ const translations = {
       epicSource: "FTC : règlement et accusations concernant Fortnite (anglais)",
       companiesNoteHeading: "Comment lire ces exemples",
       companiesNoteText: "Une plainte décrit des accusations; un règlement précise les conditions acceptées par les parties. Ces cas ne permettent pas de conclure que toutes les pratiques actuelles de ces entreprises sont trompeuses.",
-      videoTitle: "Vidéo : How Dark Patterns Trick You Online",
-      videoSourceLabel: "Source vidéo :",
+      videoSectionLabel: "Vidéo surprise",
+      rickrollVideoTitle: "Rick Astley — Never Gonna Give You Up",
+      closeVideoPopup: "Fermer la vidéo",
+      rickrollVideoLink: "Rick Astley — Never Gonna Give You Up",
+      fallbackNotificationTitle: "Offre spéciale : -99 % !",
+      fallbackNotificationBody: "Clique sur la notification pour découvrir ton rabais exclusif.",
+      notificationAppName: "La véritable boutique",
+      notificationJustNow: "à l'instant",
       addToCart: "Ajouter au panier",
       cartTitleBefore: "Ton panier (",
       cartTitleAfter: ")",
@@ -99,7 +108,7 @@ const translations = {
       cookieDescription: "Démo : aucun cookie n'est enregistré. Choisis une option pour fermer.",
       acceptCookies: "Accepter",
       rejectCookies: "Refuser",
-      footerCredit: "Dark patterns",
+      footerCredit: "Démo pédagogique · Boutique fictive",
     },
     messages: {
       selectSubscription: "Sélectionne au moins un abonnement.",
@@ -213,6 +222,7 @@ const translations = {
       languageToggle: "FR",
       languageToggleLabel: "Switch to French",
       welcomeTitle: "You've got the money; we'll take it from here",
+      welcomeDescription: "Explore this fictional shop to learn how to spot online shopping tricks. You can try the cart without making a payment.",
       filtersTitle: "Filters",
       imageSourceCredit: "Original SVG illustrations created for this project.",
       happinessImageAlt: "Yellow illustration of a smiling sun, representing the Happiness Subscription.",
@@ -249,8 +259,10 @@ const translations = {
       mechanismCancellationText: "Turning off renewal requires several confirmations. Adding obstacles makes leaving a service harder than joining it.",
       mechanismsTakeawayHeading: "Takeaway",
       mechanismsTakeawayText: "These patterns are deliberately exaggerated here so they can be spotted and explained. In a real service, prices and choices should be clear, and refusal or cancellation should be simple.",
-      mechanismsVideoLink: "Watch the video about dark patterns",
-      mechanismsOtherLanguage: "Read this page in French",
+      mechanismDiscountTitle: "Fake discount notification",
+      mechanismDiscountText: "The notification promises 99% off and opens a video. It attracts your click by making you expect a different result.",
+      mechanismsVideoLink: "Try the fake discount notification",
+      mechanismsSource: "FTC — Bringing Dark Patterns to Light report",
       companiesPageTitle: "Documented company dark-pattern cases",
       companiesHeading: "Public cases, not a ranking",
       companiesIntro: "Here are two well-known companies whose interfaces were the subject of proceedings by the U.S. Federal Trade Commission (FTC). The sources describe specific allegations and settlements; this does not mean every screen or product from these companies uses dark patterns.",
@@ -264,8 +276,14 @@ const translations = {
       epicSource: "FTC: Fortnite settlement and allegations (English)",
       companiesNoteHeading: "How to read these examples",
       companiesNoteText: "A complaint describes allegations; a settlement sets out terms accepted by the parties. These cases do not establish that all current practices of these companies are deceptive.",
-      videoTitle: "Video: How Dark Patterns Trick You Online",
-      videoSourceLabel: "Video source:",
+      videoSectionLabel: "Surprise video",
+      rickrollVideoTitle: "Rick Astley — Never Gonna Give You Up",
+      closeVideoPopup: "Close video",
+      rickrollVideoLink: "Rick Astley — Never Gonna Give You Up",
+      fallbackNotificationTitle: "Special offer: 99% off!",
+      fallbackNotificationBody: "Click the notification to reveal your exclusive discount.",
+      notificationAppName: "The Real Shop",
+      notificationJustNow: "now",
       addToCart: "Add to cart",
       cartTitleBefore: "Your cart (",
       cartTitleAfter: ")",
@@ -402,7 +420,7 @@ if (document.documentElement.lang === "en") {
   currentLanguage = "en";
 }
 let subscriptionOfferMessageKey = "";
-const languageToggles = document.querySelectorAll(".language-toggle");
+const popupLanguageToggle = document.querySelector(".language-toggle--popup");
 
 // Remplace les textes et les liens par ceux de la langue choisie.
 function applyLanguage() {
@@ -470,10 +488,10 @@ function applyLanguage() {
     product.dataset.period = productTranslation.period || "";
   });
 
-  languageToggles.forEach((toggle) => {
-    toggle.textContent = translation.ui.languageToggle;
-    toggle.setAttribute("aria-label", translation.ui.languageToggleLabel);
-  });
+  if (popupLanguageToggle) {
+    popupLanguageToggle.textContent = translation.ui.languageToggle;
+    popupLanguageToggle.setAttribute("aria-label", translation.ui.languageToggleLabel);
+  }
 
   document
     .querySelectorAll("[data-fr-href][data-en-href]")
@@ -483,6 +501,9 @@ function applyLanguage() {
         currentLanguage === "en" ? link.dataset.enHref : link.dataset.frHref
       );
     });
+
+  const languageLink = document.querySelector("header .language-toggle");
+  languageLink.hreflang = currentLanguage === "fr" ? "en" : "fr";
 
   if (renewalStatus) {
     renewalStatus.textContent = subscriptionRenewalEnabled
@@ -510,13 +531,10 @@ const closeSubscriptionOfferButton = document.querySelector("#close-subscription
 
 if (cookiePopup) {
   const closeCookiePopup = () => {
-    cookiePopup.hidden = true;
+    cookiePopup.close();
 
-    window.setTimeout(() => {
-      if (subscriptionOfferPopup && !subscriptionOfferPopup.open) {
-        subscriptionOfferPopup.showModal();
-      }
-    }, 800);
+    subscriptionOfferPopup.showModal();
+    startOfferCountdown();
   };
 
   acceptCookiesButton.addEventListener("click", closeCookiePopup);
@@ -571,6 +589,7 @@ const cartSubtotal = document.querySelector("#cart-subtotal");
 const clearCartButton = document.querySelector("#clear-cart");
 const checkoutButton = document.querySelector("#checkout-button");
 const checkoutSummary = document.querySelector("#checkout-summary");
+const checkoutTitle = document.querySelector("#checkout-title");
 const receiptItemsList = document.querySelector("#receipt-items");
 const receiptSubtotal = document.querySelector("#receipt-subtotal");
 const receiptTotal = document.querySelector("#receipt-total");
@@ -651,7 +670,7 @@ if (cartCount) {
 
     cartSubtotal.value = formatPrice(subtotalCents);
     clearCartButton.disabled = cart.length === 0;
-    checkoutButton.disabled = cart.length === 0;
+    checkoutButton.disabled = cart.length === 0 || !checkoutSummary.hidden;
   }
 
   addToCartButtons.forEach((button) => {
@@ -708,6 +727,7 @@ if (cartCount) {
     cart.length = 0;
     checkoutSummary.hidden = true;
     updateCart();
+    document.querySelector("#cart-title").focus();
   });
 
   checkoutButton.addEventListener("click", () => {
@@ -730,6 +750,7 @@ if (cartCount) {
     receiptTotalCents = subtotalCents + surpriseFeeTotalCents;
     renderReceipt();
     checkoutSummary.hidden = false;
+    checkoutTitle.focus();
     checkoutButton.disabled = true;
     manipulationCounter.value = String(
       Number(manipulationCounter.value) + surpriseFees.length
@@ -739,6 +760,7 @@ if (cartCount) {
   returnToShopButton.addEventListener("click", () => {
     checkoutSummary.hidden = true;
     checkoutButton.disabled = cart.length === 0;
+    checkoutButton.focus();
   });
 
   document.addEventListener("languagechange", () => {
@@ -772,22 +794,34 @@ const continueRenewalCancellationButton = document.querySelector(
 );
 const keepRenewalButton = document.querySelector("#keep-renewal");
 
-if (offerCountdown) {
-  let secondsRemaining = 2 * 60;
-
-  window.setInterval(() => {
-    if (secondsRemaining > 0) {
-      secondsRemaining -= 1;
-    }
-
+function startOfferCountdown() {
+  const endTime = Date.now() + 120000;
+  const countdownTimer = window.setInterval(() => {
+    const secondsRemaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
     const minutes = Math.floor(secondsRemaining / 60);
     const seconds = secondsRemaining % 60;
-    offerCountdown.value = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    offerCountdown.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    if (secondsRemaining === 0) {
+      window.clearInterval(countdownTimer);
+    }
   }, 1000);
+
+  subscriptionOfferPopup.addEventListener("close", () => {
+    window.clearInterval(countdownTimer);
+  }, { once: true });
 }
 
 if (subscriptionOfferPopup) {
   let cancellationStep = 0;
+
+  subscriptionOfferPopup.addEventListener("close", () => {
+    if (window.location.hash === "#video-title") {
+      document.querySelector("#play-surprise-video").focus();
+    } else {
+      categoryFilter.focus({ preventScroll: true });
+    }
+  });
 
   const renderCancellationStep = () => {
     const translation = translations[currentLanguage];
@@ -835,6 +869,7 @@ if (subscriptionOfferPopup) {
     renewalCancellation.hidden = false;
     cancellationStep = 0;
     renderCancellationStep();
+    renewalCancellationQuestion.focus();
   });
 
   continueRenewalCancellationButton.addEventListener("click", () => {
@@ -845,6 +880,7 @@ if (subscriptionOfferPopup) {
     if (cancellationStep < translations[currentLanguage].cancellationSteps.length - 1) {
       cancellationStep += 1;
       renderCancellationStep();
+      renewalCancellationQuestion.focus();
       return;
     }
 
@@ -855,6 +891,7 @@ if (subscriptionOfferPopup) {
     subscriptionRenewalSettings.hidden = false;
     subscriptionOfferOptions.hidden = false;
     subscriptionOfferActions.hidden = false;
+    addSubscriptionOfferButton.focus();
   });
 
   keepRenewalButton.addEventListener("click", () => {
@@ -862,6 +899,7 @@ if (subscriptionOfferPopup) {
     subscriptionRenewalSettings.hidden = false;
     subscriptionOfferOptions.hidden = false;
     subscriptionOfferActions.hidden = false;
+    beginRenewalCancellationButton.focus();
   });
 
   addSubscriptionOfferButton.addEventListener("click", () => {
@@ -911,12 +949,35 @@ if (subscriptionOfferPopup) {
   });
 }
 
-// Chaque bouton de langue bascule entre le français et l'anglais.
-languageToggles.forEach((toggle) => {
-  toggle.addEventListener("click", () => {
+// Le bouton de langue de la fenêtre garde le panier et l'offre ouverts.
+if (popupLanguageToggle) {
+  popupLanguageToggle.addEventListener("click", () => {
     currentLanguage = currentLanguage === "fr" ? "en" : "fr";
     applyLanguage();
   });
-});
+}
+
+const playSurpriseVideoButton = document.querySelector("#play-surprise-video");
+const surpriseVideo = document.querySelector("#dark-pattern-video");
+const surpriseVideoPopup = document.querySelector("#surprise-video-popup");
+const closeSurpriseVideoButton = document.querySelector("#close-surprise-video");
+
+if (playSurpriseVideoButton) {
+  playSurpriseVideoButton.disabled = false;
+  playSurpriseVideoButton.addEventListener("click", () => {
+    manipulationCounter.value = String(Number(manipulationCounter.value) + 1);
+    surpriseVideo.src =
+      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1";
+    surpriseVideoPopup.showModal();
+  });
+
+  closeSurpriseVideoButton.addEventListener("click", () => {
+    surpriseVideoPopup.close();
+  });
+  surpriseVideoPopup.addEventListener("close", () => {
+    surpriseVideo.removeAttribute("src");
+  });
+}
 
 applyLanguage();
+cookiePopup?.showModal();
